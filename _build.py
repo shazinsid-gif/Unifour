@@ -4,7 +4,9 @@ import sys, pathlib, time
 V = time.strftime("%Y%m%d%H%M")
 
 OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else pathlib.Path(__file__).parent)
-EMAIL = "hello@unifour.in"
+EMAIL = "info@unifour.in"
+PHONE = "+91 94250 77779"
+PHONE_TEL = "+919425077779"
 LLPIN = "[to be added]"
 OFFICE = "[Registered office address to be added]"
 CITY = "Bhopal, Madhya Pradesh, India"
@@ -99,6 +101,7 @@ def footer():
           <li><a href="contact.html">Contact</a></li>
           <li><a href="legal.html">Legal notice and privacy</a></li>
           <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+          <li><a href="tel:{PHONE_TEL}">{PHONE}</a></li>
         </ul>
       </div>
     </div>
@@ -534,6 +537,7 @@ contact = f'''<section class="page-hero">
     </div>
     <dl class="facts">
       <div><dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
+      <div><dt>Mobile</dt><dd><a href="tel:{PHONE_TEL}">{PHONE}</a></dd></div>
       <div><dt>Based in</dt><dd>{CITY}</dd></div>
       <div><dt>Working with</dt><dd>Clients in India and worldwide</dd></div>
     </dl>
@@ -609,6 +613,7 @@ legal = f'''<section class="page-hero">
         <li>LLPIN: {LLPIN}</li>
         <li>Registered office: {OFFICE}</li>
         <li>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></li>
+        <li>Mobile: <a href="tel:{PHONE_TEL}">{PHONE}</a></li>
       </ul>
 
       <h2 id="disclaimer">3. Disclaimer</h2>
