@@ -104,8 +104,16 @@
           if (!res.ok || String(res.d.success) !== "true") throw new Error(res.d.message || "failed");
           form.reset(); showFields(false); sent.focus();
         })
-        .catch(function () {
-          err.innerHTML = "The message did not send. Check your connection and try again, or email us at <a href=\"mailto:" + to + "\">" + to + "</a>.";
+        .catch(function (e) {
+          var why = e && e.message && e.message !== "failed" && !/fetch|network|load/i.test(e.message) ? e.message : "";
+          if (why && window.console) console.warn("Contact form: " + why);
+          err.textContent = "";
+          err.appendChild(document.createTextNode(
+            /activat/i.test(why) ? "Our contact form is being set up and could not send this yet. Please email us at "
+            : why ? "The message did not send (" + why + "). Please try again, or email us at "
+            : "The message did not send. Check your connection and try again, or email us at "));
+          var a = document.createElement("a"); a.href = "mailto:" + to; a.textContent = to;
+          err.appendChild(a); err.appendChild(document.createTextNode("."));
         })
         .then(function () { btn.disabled = false; btn.textContent = "Send message"; });
     };
