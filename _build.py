@@ -635,17 +635,27 @@ contact = f'''<section class="page-hero">
         <li>Any format, sensor or standard you must meet</li>
       </ul>
     </div>
-    <form class="form" id="enquiry" data-to="{EMAIL}" novalidate>
+    <form class="form" id="enquiry" action="https://formsubmit.co/{EMAIL}" method="POST" data-endpoint="https://formsubmit.co/ajax/{EMAIL}" novalidate>
       <div class="field-row">
         <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
-        <div class="field"><label for="f-org">Organisation <span style="font-weight:400;color:var(--slate)">(optional)</span></label><input id="f-org" name="org" autocomplete="organization"></div>
+        <div class="field"><label for="f-org">Organisation <span class="opt">(optional)</span></label><input id="f-org" name="org" autocomplete="organization"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+        <div class="field"><label for="f-phone">Phone <span class="opt">(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
       </div>
       <div class="field"><label for="f-area">What is it about?</label><select id="f-area" name="area">{area_opts}</select></div>
       <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" name="_honey" tabindex="-1" autocomplete="off"></div>
       <p class="form-error" role="alert"></p>
-      <div>
-        <button class="btn btn-primary" type="submit">Write email</button>
-        <p class="form-hint">This opens your email app with the message filled in. Nothing is sent until you press send there.</p>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">Send message</button>
+        <p class="form-hint">We reply from {EMAIL}, usually within two working days.</p>
+      </div>
+      <div class="form-sent" role="status" tabindex="-1" hidden>
+        <h3>Message sent</h3>
+        <p>Thanks. Your message has reached {EMAIL} and we will reply to the email address you gave.</p>
+        <button class="btn btn-ghost" type="button" data-reset>Send another message</button>
       </div>
     </form>
   </div>
@@ -715,7 +725,7 @@ legal = f'''<section class="page-hero">
 
       <h2 id="privacy">6. Privacy</h2>
       <p>This website does not use analytics or advertising cookies. Fonts are loaded from Google Fonts, which receives your IP address as part of that request.</p>
-      <p>The contact form does not store anything on our servers. It opens your own email app. When you email us, we use your name, contact details and message only to reply and to discuss the work you asked about. We keep this correspondence only as long as needed for that purpose and our legal obligations.</p>
+      <p>When you use the contact form, your name, email, phone number (if given), organisation and message are passed to FormSubmit (formsubmit.co), a form-delivery service, which forwards them to us by email. We do not store form entries on this website. When you contact us by form or email, we use your name, contact details and message only to reply and to discuss the work you asked about. We keep this correspondence only as long as needed for that purpose and our legal obligations.</p>
       <p>Data collected in our Physical AI programmes, for example recordings of contributors, is handled under separate written agreements and notices given to those contributors, in line with applicable Indian data protection law, including the Digital Personal Data Protection Act, 2023. You can ask to access, correct or delete your personal data, or raise a concern, by emailing <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 
       <h2 id="regulated">7. Regulated activities</h2>

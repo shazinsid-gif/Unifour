@@ -34,26 +34,53 @@
     });
   }
 
-  /* ---------- contact form: composes an email ---------- */
+  /* ---------- contact form: sends straight to our inbox via FormSubmit ---------- */
   var form = document.getElementById("enquiry");
   if (form) {
+    var err = form.querySelector(".form-error");
+    var btn = form.querySelector('button[type="submit"]');
+    var sent = form.querySelector(".form-sent");
+    var to = form.getAttribute("action").split("/").pop();
+    var showFields = function (on) {
+      for (var i = 0; i < form.children.length; i++) {
+        var c = form.children[i];
+        if (c !== sent && !c.classList.contains("hp")) c.hidden = !on;
+      }
+      sent.hidden = on;
+    };
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var err = form.querySelector(".form-error");
-      var name = form.elements.name.value.trim();
-      var msg = form.elements.message.value.trim();
-      if (!name || !msg) {
-        err.textContent = !name ? "Add your name so we know who to reply to." : "Add a short message about what you need.";
-        (!name ? form.elements.name : form.elements.message).focus();
-        return;
-      }
+      var f = form.elements;
+      var name = f.name.value.trim(), email = f.email.value.trim(), msg = f.message.value.trim();
+      var problem = !name ? [f.name, "Add your name so we know who to reply to."]
+        : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? [f.email, "Add an email address we can reply to, like name@company.com."]
+        : !msg ? [f.message, "Add a short message about what you need."] : null;
+      if (problem) { err.textContent = problem[1]; problem[0].focus(); return; }
+      if (f._honey.value) return; // filled in by a bot
       err.textContent = "";
-      var org = form.elements.org.value.trim();
-      var area = form.elements.area.value;
-      var subject = "Enquiry: " + area + (org ? " (" + org + ")" : "");
-      var body = msg + "\n\n" + name + (org ? "\n" + org : "");
-      window.location.href = "mailto:" + form.dataset.to +
-        "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      btn.disabled = true; btn.textContent = "Sending…";
+      var org = f.org.value.trim(), area = f.area.value;
+      fetch(form.dataset.endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          _subject: "Website enquiry: " + area + " from " + name + (org ? " (" + org + ")" : ""),
+          _replyto: email, _template: "table", _captcha: "false",
+          Name: name, Email: email, Phone: f.phone.value.trim() || "Not given",
+          Organisation: org || "Not given", "About": area, Message: msg, Page: location.href
+        })
+      }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (!res.ok || String(res.d.success) !== "true") throw new Error(res.d.message || "failed");
+          form.reset(); showFields(false); sent.focus();
+        })
+        .catch(function () {
+          err.innerHTML = "The message did not send. Check your connection and try again, or email us at <a href=\"mailto:" + to + "\">" + to + "</a>.";
+        })
+        .then(function () { btn.disabled = false; btn.textContent = "Send message"; });
+    });
+    form.querySelector("[data-reset]").addEventListener("click", function () {
+      showFields(true); form.elements.name.focus();
     });
   }
 

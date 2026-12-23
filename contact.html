@@ -103,7 +103,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=202612231221">
+<link rel="stylesheet" href="assets/css/site.css?v=202612231240">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -152,17 +152,27 @@
         <li>Any format, sensor or standard you must meet</li>
       </ul>
     </div>
-    <form class="form" id="enquiry" data-to="info@unifour.in" novalidate>
+    <form class="form" id="enquiry" action="https://formsubmit.co/info@unifour.in" method="POST" data-endpoint="https://formsubmit.co/ajax/info@unifour.in" novalidate>
       <div class="field-row">
         <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
-        <div class="field"><label for="f-org">Organisation <span style="font-weight:400;color:var(--slate)">(optional)</span></label><input id="f-org" name="org" autocomplete="organization"></div>
+        <div class="field"><label for="f-org">Organisation <span class="opt">(optional)</span></label><input id="f-org" name="org" autocomplete="organization"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+        <div class="field"><label for="f-phone">Phone <span class="opt">(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
       </div>
       <div class="field"><label for="f-area">What is it about?</label><select id="f-area" name="area"><option>Human data capture</option><option>Annotation and evaluation</option><option>Software and IT services</option><option>Interior design</option><option>Trading and import/export</option><option>Something else</option></select></div>
       <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" name="_honey" tabindex="-1" autocomplete="off"></div>
       <p class="form-error" role="alert"></p>
-      <div>
-        <button class="btn btn-primary" type="submit">Write email</button>
-        <p class="form-hint">This opens your email app with the message filled in. Nothing is sent until you press send there.</p>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">Send message</button>
+        <p class="form-hint">We reply from info@unifour.in, usually within two working days.</p>
+      </div>
+      <div class="form-sent" role="status" tabindex="-1" hidden>
+        <h3>Message sent</h3>
+        <p>Thanks. Your message has reached info@unifour.in and we will reply to the email address you gave.</p>
+        <button class="btn btn-ghost" type="button" data-reset>Send another message</button>
       </div>
     </form>
   </div>
@@ -207,7 +217,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=202612231221" defer></script>
-<script src="assets/js/scenes.js?v=202612231221" defer></script>
+<script src="assets/js/site.js?v=202612231240" defer></script>
+<script src="assets/js/scenes.js?v=202612231240" defer></script>
 </body>
 </html>
