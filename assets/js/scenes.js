@@ -175,184 +175,71 @@
     };
   };
 
-  /* ---------- teleoperation: leader arm drives follower arm ---------- */
-  SCENES.teleop = function (svg) {
-    var h = hud(svg, { title: "REC  teleop cell 01", label: "operator", value: "03", right: "latency 38 ms" });
-    el("line", { x1: 240, x2: 240, y1: 78, y2: 300, stroke: DIM, "stroke-dasharray": "4 5" }, svg);
-    el("line", { x1: 150, x2: 330, y1: 84, y2: 84, stroke: DIM }, svg);
-    txt(svg, 240, 76, "network", "vf-hud", "middle");
-    var packets = []; for (var i = 0; i < 4; i++) packets.push(el("rect", { y: 81, width: 6, height: 6, fill: TEAL }, svg));
-    function arm(bx, col, label) {
-      el("rect", { x: bx - 26, y: 300, width: 52, height: 12, rx: 2, fill: "rgba(207,230,235,.25)" }, svg);
-      txt(svg, bx, 330, label, "vf-hud", "middle");
-      var trail = el("polyline", { fill: "none", stroke: col, "stroke-width": 1, opacity: .35 }, svg);
-      var l1 = el("line", { stroke: col, "stroke-width": 9, "stroke-linecap": "round" }, svg);
-      var l2 = el("line", { stroke: col, "stroke-width": 7, "stroke-linecap": "round" }, svg);
-      var f1 = el("line", { stroke: col, "stroke-width": 3, "stroke-linecap": "round" }, svg);
-      var f2 = el("line", { stroke: col, "stroke-width": 3, "stroke-linecap": "round" }, svg);
-      var j0 = el("circle", { r: 6, fill: "#0C2438", stroke: col, "stroke-width": 2 }, svg);
-      var j1 = el("circle", { r: 5, fill: "#0C2438", stroke: col, "stroke-width": 2 }, svg);
-      return { bx: bx, by: 300, l1: l1, l2: l2, f1: f1, f2: f2, j0: j0, j1: j1, trail: trail, hist: [] };
-    }
-    var lead = arm(130, "rgba(230,236,239,.85)", "leader (operator)");
-    var fol = arm(350, TEAL, "follower (robot)");
-    var L1 = 82, L2 = 70, LAT = 220;
-    function pose(t) {
-      var w = t / 1000;
-      return { a1: -Math.PI / 2 + .62 * Math.sin(w * 1.1), a2: .95 + .55 * Math.sin(w * 1.43 + 1), g: Math.sin(w * 1.1) > 0 ? 3 : 8 };
-    }
-    function draw(A, p) {
-      var ex = A.bx + Math.cos(p.a1) * L1, ey = A.by + Math.sin(p.a1) * L1;
-      var a = p.a1 + p.a2, tx = ex + Math.cos(a) * L2, ty = ey + Math.sin(a) * L2;
-      line(A.l1, A.bx, A.by, ex, ey); line(A.l2, ex, ey, tx, ty);
-      var nx = -Math.sin(a), ny = Math.cos(a);
-      line(A.f1, tx + nx * p.g, ty + ny * p.g, tx + nx * p.g + Math.cos(a) * 12, ty + ny * p.g + Math.sin(a) * 12);
-      line(A.f2, tx - nx * p.g, ty - ny * p.g, tx - nx * p.g + Math.cos(a) * 12, ty - ny * p.g + Math.sin(a) * 12);
-      pos(A.j0, A.bx, A.by); pos(A.j1, ex, ey);
-      A.hist.push([tx, ty]); if (A.hist.length > 70) A.hist.shift();
-      setPts(A.trail, A.hist);
-    }
-    var lastLat = 0;
-    return {
-      render: function (t) {
-        draw(lead, pose(t));
-        draw(fol, pose(Math.max(0, t - LAT)));
-        packets.forEach(function (p, k) { p.setAttribute("x", (150 + ((t * .12 + k * 45) % 180)).toFixed(1)); });
-        if (t - lastLat > 600 || t < lastLat) { lastLat = t; h.right.textContent = "latency " + (34 + Math.round(hash(Math.floor(t / 600)) * 8)) + " ms"; }
-        h.tc.textContent = tcode(t);
-      },
-      still: 2600
-    };
-  };
-
-  /* ---------- robotics: perception + pick and place ---------- */
-  SCENES.robot = function (svg) {
-    var h = hud(svg, { title: "REC  cell cam 02", label: "action", value: "reach", right: "plan ok" });
-    el("path", { d: "M40 236 L440 226", stroke: DIM, fill: "none" }, svg);
-    var BX = 240, BY = 318, L1 = 125, L2 = 105;
-    var items = [
-      { n: "box 0.95", x: 140, y: 205, w: 28, h: 20 },
-      { n: "can 0.91", x: 228, y: 168, w: 16, h: 22 },
-      { n: "part 0.88", x: 330, y: 200, w: 26, h: 12 }
-    ];
-    var BIN = { x: 392, y: 282 };
-    el("path", { d: "M366 270 V296 H418 V270", fill: "none", stroke: PALE, "stroke-width": 1.5 }, svg);
-    txt(svg, 392, 312, "bin", "vf-hud", "middle");
-    var binCount = txt(svg, 392, 262, "0/3", "vf-hud", "middle");
-    items.forEach(function (it) {
-      it.box = el("rect", { x: it.x - it.w / 2 - 7, y: it.y - it.h / 2 - 7, width: it.w + 14, height: it.h + 14, "class": "vf-box" }, svg);
-      it.tag = el("g", { "class": "vf-tag" }, svg);
-      el("rect", { x: it.x - it.w / 2 - 7, y: it.y - it.h / 2 - 22, width: it.n.length * 6.4 + 10, height: 15 }, it.tag);
-      txt(it.tag, it.x - it.w / 2 - 2, it.y - it.h / 2 - 11, it.n, "");
-      it.body = el("rect", { width: it.w, height: it.h, rx: 2, fill: "#E6ECEF" }, svg);
+  /* ---------- software: a website, an app and an automation ---------- */
+  SCENES.devbuild = function (svg) {
+    var h = hud(svg, { title: "project 024", label: "stage", value: "design", right: "env preview" });
+    // browser window
+    el("rect", { x: 26, y: 68, width: 256, height: 178, rx: 4, fill: "rgba(207,230,235,.06)", stroke: DIM }, svg);
+    el("line", { x1: 26, x2: 282, y1: 85, y2: 85, stroke: DIM }, svg);
+    [36, 46, 56].forEach(function (x) { el("circle", { cx: x, cy: 76.5, r: 2.6, fill: DIM }, svg); });
+    el("rect", { x: 70, y: 71, width: 150, height: 11, rx: 5.5, fill: FAINT }, svg);
+    txt(svg, 80, 79.5, "yourbusiness.in", "vf-hud").style.fontSize = "8.5px";
+    var live = el("g", {}, svg);
+    el("rect", { x: 230, y: 71, width: 42, height: 11, rx: 5.5, fill: TEAL2 }, live);
+    var lt = txt(live, 251, 79.6, "live", "vf-tag-dark", "middle"); lt.style.fontSize = "8.5px";
+    var WEB = [[36, 93, 236, 10], [36, 111, 150, 54], [194, 111, 78, 54], [36, 173, 74, 40], [117, 173, 74, 40], [198, 173, 74, 40], [36, 222, 236, 14]];
+    // phone
+    el("rect", { x: 330, y: 62, width: 100, height: 186, rx: 14, fill: "rgba(207,230,235,.06)", stroke: PALE, "stroke-width": 1.4 }, svg);
+    el("rect", { x: 366, y: 68, width: 28, height: 5, rx: 2.5, fill: DIM }, svg);
+    var APP = [[340, 82, 80, 16], [340, 106, 80, 26], [340, 138, 80, 26], [340, 170, 80, 26], [340, 202, 80, 26], [340, 234, 80, 6]];
+    var blocks = WEB.concat(APP).map(function (b) { return el("rect", { x: b[0], y: b[1], width: b[2], height: b[3], rx: 2 }, svg); });
+    var tap = el("circle", { r: 7, fill: "none", stroke: "#FFFFFF", "stroke-width": 1.5 }, svg);
+    // automation flow
+    var AUTO = ["form submitted", "CRM updated", "email sent"], ticks = [], boxes = [];
+    txt(svg, 26, 266, "automation");
+    AUTO.forEach(function (n, i) {
+      var x = 26 + i * 144;
+      boxes.push(el("rect", { x: x, y: 274, width: 132, height: 28, rx: 3, fill: "rgba(207,230,235,.08)", stroke: DIM }, svg));
+      txt(svg, x + 8, 292, n, "vf-hud-strong").style.fontSize = "11px";
+      var tk = el("g", { transform: "translate(" + (x + 120) + " 288)" }, svg);
+      el("circle", { r: 7, fill: TEAL2 }, tk);
+      el("path", { d: "M-3.2 0 L-1 2.4 L3.4 -2.4", fill: "none", stroke: "#0C2438", "stroke-width": 1.8 }, tk);
+      ticks.push(tk);
+      if (i < 2) el("line", { x1: x + 132, x2: x + 144, y1: 288, y2: 288, stroke: DIM }, svg);
     });
-    var path = el("line", { stroke: "#FFFFFF", "stroke-width": 1, "stroke-dasharray": "3 4", opacity: .7 }, svg);
-    el("rect", { x: BX - 30, y: BY - 6, width: 60, height: 16, rx: 2, fill: "rgba(207,230,235,.25)" }, svg);
-    var l1 = el("line", { stroke: TEAL, "stroke-width": 10, "stroke-linecap": "round" }, svg);
-    var l2 = el("line", { stroke: TEAL, "stroke-width": 8, "stroke-linecap": "round" }, svg);
-    var f1 = el("line", { stroke: TEAL, "stroke-width": 3, "stroke-linecap": "round" }, svg);
-    var f2 = el("line", { stroke: TEAL, "stroke-width": 3, "stroke-linecap": "round" }, svg);
-    var j0 = el("circle", { r: 7, fill: "#0C2438", stroke: TEAL, "stroke-width": 2 }, svg);
-    var j1 = el("circle", { r: 6, fill: "#0C2438", stroke: TEAL, "stroke-width": 2 }, svg);
-    var HOME = { x: 300, y: 215 };
-    var MOVE = 1300, GRIP = 350, PER = 2 * MOVE + 2 * GRIP, RESET = 900, DUR = PER * 3 + RESET;
-    function ik(x, y) {
-      var dx = x - BX, dy = y - BY, d = clamp(Math.hypot(dx, dy), 40, L1 + L2 - 2);
-      var c2 = clamp((d * d - L1 * L1 - L2 * L2) / (2 * L1 * L2), -1, 1), a2 = Math.acos(c2);
-      var a1 = Math.atan2(dy, dx) - Math.atan2(L2 * Math.sin(a2), L1 + L2 * Math.cos(a2));
-      return [a1, a2];
-    }
-    var lerpP = function (a, b, k) { return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k }; };
+    var packet = el("rect", { y: 284.5, width: 7, height: 7, fill: COPPER }, svg);
+    var DESIGN = 1500, STEP = 230, BUILD_END = DESIGN + blocks.length * STEP + 400, TEST_END = BUILD_END + 1300, DUR = TEST_END + 3200, FADE = 500;
     return {
       render: function (t) {
-        t = t % DUR;
-        var idx = Math.floor(t / PER), local = t - idx * PER, ee, held = -1, grip = 9, label = "reach", target = null;
-        if (idx >= 3) {
-          ee = lerpP(BIN, HOME, ease((t - 3 * PER) / RESET)); label = "reset";
-        } else {
-          var it = items[idx], at = { x: it.x, y: it.y - it.h / 2 - 4 };
-          var from = idx === 0 ? HOME : BIN;
-          if (local < MOVE) { ee = lerpP(from, at, ease(local / MOVE)); target = at; label = "reach"; }
-          else if (local < MOVE + GRIP) { ee = at; grip = 9 - 5 * ((local - MOVE) / GRIP); label = "grasp"; held = (local - MOVE) / GRIP > .6 ? idx : -1; }
-          else if (local < 2 * MOVE + GRIP) { ee = lerpP(at, BIN, ease((local - MOVE - GRIP) / MOVE)); target = BIN; grip = 4; held = idx; label = "move"; }
-          else { ee = BIN; grip = 4 + 5 * ((local - 2 * MOVE - GRIP) / GRIP); label = "release"; }
-        }
-        var a = ik(ee.x, ee.y), ex = BX + Math.cos(a[0]) * L1, ey = BY + Math.sin(a[0]) * L1;
-        var ang = a[0] + a[1], tx = ex + Math.cos(ang) * L2, ty = ey + Math.sin(ang) * L2;
-        line(l1, BX, BY, ex, ey); line(l2, ex, ey, tx, ty);
-        var nx = -Math.sin(ang), ny = Math.cos(ang);
-        line(f1, tx + nx * grip, ty + ny * grip, tx + nx * grip + Math.cos(ang) * 13, ty + ny * grip + Math.sin(ang) * 13);
-        line(f2, tx - nx * grip, ty - ny * grip, tx - nx * grip + Math.cos(ang) * 13, ty - ny * grip + Math.sin(ang) * 13);
-        pos(j0, BX, BY); pos(j1, ex, ey);
-        var done = idx >= 3 ? 3 : idx + (local >= 2 * MOVE + GRIP ? 1 : 0);
-        items.forEach(function (it, k) {
-          var picked = k < idx || (k === idx && local >= 2 * MOVE + GRIP) || idx >= 3;
-          var bx = it.x, by = it.y;
-          if (held === k) { bx = tx + Math.cos(ang) * (8 + it.h / 2); by = ty + Math.sin(ang) * (8 + it.h / 2); }
-          var vis = picked ? 0 : 1;
-          if (idx >= 3) vis = ease((t - 3 * PER) / RESET);
-          it.body.setAttribute("x", (bx - it.w / 2).toFixed(1)); it.body.setAttribute("y", (by - it.h / 2).toFixed(1));
-          it.body.style.opacity = held === k ? 1 : vis;
-          var showBox = held !== k && !picked;
-          it.box.style.opacity = showBox ? 1 : 0; it.tag.style.opacity = showBox ? 1 : 0;
+        var tt = t % DUR;
+        blocks.forEach(function (b, i) {
+          var shown = tt >= i * (DESIGN / blocks.length), filled = tt >= DESIGN + i * STEP;
+          b.style.opacity = shown ? 1 : 0;
+          if (filled) { b.setAttribute("fill", i === 1 ? "rgba(95,208,223,.45)" : "rgba(95,208,223,.2)"); b.setAttribute("stroke", "none"); b.removeAttribute("stroke-dasharray"); }
+          else { b.setAttribute("fill", "none"); b.setAttribute("stroke", PALE); b.setAttribute("stroke-dasharray", "3 3"); }
         });
-        if (target) { line(path, tx, ty, target.x, target.y); path.style.opacity = .7; } else path.style.opacity = 0;
-        binCount.textContent = (idx >= 3 ? 3 : done) + "/3";
-        h.value.textContent = label;
+        var stage = tt < DESIGN ? "design" : tt < BUILD_END ? "build" : tt < TEST_END ? "test" : "live";
+        h.value.textContent = stage;
+        h.right.textContent = stage === "live" ? "env live" : "env preview";
+        live.style.opacity = stage === "live" ? 1 : 0;
+        if (stage === "test" || stage === "live") {
+          var row = Math.floor(tt / 650) % 4, f = (tt % 650) / 650;
+          pos(tap, 380, APP[row + 1][1] + 13);
+          tap.setAttribute("r", (5 + f * 9).toFixed(1));
+          tap.style.opacity = (1 - f).toFixed(2);
+        } else tap.style.opacity = 0;
+        var af = (t % 3000) / 3000, seg = af < .5 ? 0 : 1, local = ease((af - seg * .5) / .5);
+        var x0 = 26 + seg * 144 + 132, x1 = 26 + (seg + 1) * 144;
+        packet.setAttribute("x", (x0 + (x1 - x0) * local - 3.5).toFixed(1));
+        ticks.forEach(function (tk, i) {
+          var on = i === 0 ? af > .02 : i === 1 ? af >= .5 : af > .97;
+          tk.style.opacity = on ? 1 : 0;
+          boxes[i].setAttribute("stroke", on ? TEAL : DIM);
+        });
+        svg.style.opacity = tt > DUR - FADE ? 1 - (tt - (DUR - FADE)) / FADE * .6 : 1;
         h.tc.textContent = tcode(t);
       },
-      still: 1600
-    };
-  };
-
-  /* ---------- software: a data pipeline run ---------- */
-  SCENES.pipeline = function (svg) {
-    var h = hud(svg, { title: "pipeline run 118", label: "status", value: "running", right: "workers 8" });
-    var names = ["ingest", "clean", "label", "train", "evaluate"], nodes = [], counts = [];
-    var BASE = [184220, 181904, 176310, 176310, 12400];
-    names.forEach(function (n, i) {
-      var x = 26 + i * 88;
-      nodes.push(el("rect", { x: x, y: 96, width: 76, height: 40, rx: 3, fill: "rgba(207,230,235,.08)", stroke: DIM, "stroke-width": 1.2 }, svg));
-      txt(svg, x + 38, 120, n, "vf-hud-strong", "middle").style.fontSize = "11.5px";
-      counts.push(txt(svg, x + 38, 154, "", "vf-hud", "middle"));
-      if (i < 4) el("line", { x1: x + 76, x2: x + 88, y1: 116, y2: 116, stroke: DIM }, svg);
-    });
-    txt(svg, 240, 172, "records processed per stage", "vf-hud", "middle");
-    var packets = [];
-    for (var i = 0; i < 4; i++) for (var k = 0; k < 2; k++) packets.push({ i: i, k: k, e: el("rect", { width: 6, height: 6, y: 113, fill: TEAL }, svg) });
-    txt(svg, 26, 236, "eval");
-    txt(svg, 26, 250, "score");
-    [190, 230, 270, 300].forEach(function (y) { el("line", { x1: 90, x2: 454, y1: y, y2: y, stroke: FAINT }, svg); });
-    var curve = el("polyline", { fill: "none", stroke: TEAL, "stroke-width": 2 }, svg);
-    var head = el("circle", { r: 4, fill: COPPER }, svg);
-    var val = txt(svg, 454, 184, "", "vf-hud-strong", "end");
-    var DUR = 9000, DRAW = 7000;
-    return {
-      render: function (t) {
-        var tt = t % DUR, p = clamp(tt / DRAW, 0, 1);
-        packets.forEach(function (pk) {
-          var f = ((t / 1100) + pk.k * .5 + pk.i * .23) % 1, x0 = 26 + pk.i * 88 + 76;
-          pk.e.setAttribute("x", (x0 - 3 + f * 12).toFixed(1));
-          pk.e.style.opacity = f < .1 || f > .9 ? 0 : 1;
-        });
-        nodes.forEach(function (n, i) {
-          var pulse = (t / 1100 + i * .23) % 1;
-          n.setAttribute("stroke", pulse < .18 ? TEAL : DIM);
-        });
-        counts.forEach(function (c, i) { c.textContent = (BASE[i] + Math.floor(t / (40 + i * 25))).toLocaleString("en-IN"); });
-        var pts = [];
-        for (var q = 0; q <= p + 1e-6; q += .02) {
-          var s = .52 + .4 * (1 - Math.exp(-3.2 * q)) + .015 * Math.sin(q * 40);
-          pts.push([90 + q * 364, 300 - (s - .45) / .5 * 110]);
-        }
-        setPts(curve, pts);
-        var last = pts[pts.length - 1]; pos(head, last[0], last[1]);
-        var sc = .52 + .4 * (1 - Math.exp(-3.2 * p)) + .015 * Math.sin(p * 40);
-        val.textContent = "score " + sc.toFixed(2);
-        h.value.textContent = p >= 1 ? "complete" : "running";
-        h.tc.textContent = tcode(t);
-      },
-      still: 7200
+      still: 7600
     };
   };
 

@@ -17,12 +17,8 @@ GROUPS = [
         ("human-data.html", "Human data capture", "Egocentric and demonstration data from real tasks"),
         ("annotation.html", "Annotation and evaluation", "Action labels, QA, benchmarks and model testing"),
     ]),
-    ("Building next", "next", [
-        ("teleoperation.html", "Teleoperation", "Trained operators and remote robot demonstrations"),
-        ("physical-ai.html", "Robotics and Physical AI", "Perception, manipulation and robot learning R&D"),
-        ("ai-services.html", "Software and AI services", "Pipelines, platforms, simulation and consulting"),
-    ]),
     ("Also from Unifour", "also", [
+        ("software.html", "Software and IT services", "Websites, mobile apps and task automation"),
         ("interiors.html", "Interior design", "Spaces planned, visualised and delivered"),
         ("trading.html", "Trading and import/export", "Technology, equipment and interior products"),
     ]),
@@ -75,21 +71,19 @@ def footer():
     <div class="footer-top">
       <div class="footer-brand">
         <img src="assets/unifour-logo-light.png" alt="Unifour" width="589" height="727">
-        <p>Physical-world data and services for teams building robots and embodied AI. Based in India, working worldwide.</p>
+        <p>Physical-world data for teams building robots and embodied AI, plus software, interiors and trading. Based in India, working worldwide.</p>
       </div>
       <div>
         <h2>Physical AI</h2>
         <ul>
           <li><a href="human-data.html">Human data capture</a></li>
           <li><a href="annotation.html">Annotation and evaluation</a></li>
-          <li><a href="teleoperation.html">Teleoperation</a></li>
-          <li><a href="physical-ai.html">Robotics and Physical AI</a></li>
-          <li><a href="ai-services.html">Software and AI services</a></li>
         </ul>
       </div>
       <div>
         <h2>Other services</h2>
         <ul>
+          <li><a href="software.html">Software and IT services</a></li>
           <li><a href="interiors.html">Interior design</a></li>
           <li><a href="trading.html">Trading and import/export</a></li>
         </ul>
@@ -149,9 +143,7 @@ def page(slug, title, desc, body, current=None):
 SCENES = {
     "human-data.html": ("sensors", "Five synchronised sensor streams scrolling past a playhead: RGB frames, depth, IMU, audio and hand pose.", "Every stream is captured on one clock, so video, motion and sound line up frame by frame."),
     "annotation.html": ("annotate", "A recorded clip being labelled: a playhead sweeps a timeline and fills in action, contact, object and outcome tracks, then a QA agreement score counts up.", "A clip is split into atomic actions, contact events and an outcome, then checked by a reviewer."),
-    "teleoperation.html": ("teleop", "An operator moves a leader arm and a follower robot arm copies the motion a fraction of a second later over the network.", "The follower robot mirrors the operator's leader arm, recording every move as a demonstration."),
-    "physical-ai.html": ("robot", "A robot arm detects three objects, plans a path to each, picks them up one by one and places them in a bin.", "Perception, planning and manipulation working together on a simple pick-and-place task."),
-    "ai-services.html": ("pipeline", "A data pipeline with five stages, ingest, clean, label, train and evaluate, with records flowing between them and an evaluation score rising over time.", "Data moves through ingest, cleaning, labelling and training while evaluation tracks model quality."),
+    "software.html": ("devbuild", "A website and a mobile app being assembled block by block while an automation passes a form submission through to a CRM and an email, each step ticking off.", "Websites, apps and automations, designed, built and tested before they go live."),
     "interiors.html": ("plan", "A floor plan being drawn: walls appear, then dimensions, then kitchen, sofa, table, bed and wardrobe are placed.", "From walls and dimensions to a furnished layout, before any work starts on site."),
     "trading.html": ("routes", "An illustrative map with shipments moving along routes between India and the Gulf, Europe, East Asia, Africa and the Americas.", "Illustrative routes: goods sourced into India and supplied out of it."),
     "about.html": ("partners", "Four nodes, strategy, technology, operations and finance, connected to a centre labelled unifour, with pulses moving between them.", "Four founders and four disciplines, working as one company."),
@@ -168,7 +160,7 @@ def scene_fig(slug):
 
 def page_hero(slug, title, lede, facts):
     g, kind = GROUP_OF[slug]
-    status_cls = {"core": "", "next": " is-next", "also": " is-also"}[kind]
+    status_cls = {"core": "", "also": " is-also"}[kind]
     rows = "".join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in facts)
     return f'''<section class="page-hero">
   <div class="wrap">
@@ -179,7 +171,7 @@ def page_hero(slug, title, lede, facts):
     </div>
     {scene_fig(slug)}
     <dl class="facts-strip">
-      <div><dt>Status</dt><dd><span class="status{status_cls}">{ {"core": "Current focus", "next": "Expanding into", "also": "Available now"}[kind] }</span></dd></div>
+      <div><dt>Status</dt><dd><span class="status{status_cls}">{ {"core": "Current focus", "also": "Available now"}[kind] }</span></dd></div>
       {rows}
     </dl>
   </div>
@@ -302,7 +294,7 @@ home = f'''<section class="hero">
   <div class="wrap">
     <div class="section-head">
       <h2>What we do</h2>
-      <p>Physical AI is our main business. We also run interior design and trading services under the same company.</p>
+      <p>Physical AI data is our main business. We also build websites, apps and automations, and run interior design and trading services.</p>
     </div>
     <div class="divisions">{division_cols()}</div>
   </div>
@@ -317,7 +309,7 @@ home = f'''<section class="hero">
     <ol class="process">
       <li><h3>Scope</h3><p>We agree the tasks, environments, sensors, volume and the labels your model needs.</p></li>
       <li><h3>Recruit and consent</h3><p>Contributors are trained, sign clear agreements and are paid fairly for their time.</p></li>
-      <li><h3>Capture</h3><p>Egocentric, multi-camera or teleoperated sessions, run to a written protocol.</p></li>
+      <li><h3>Capture</h3><p>Egocentric or multi-camera sessions, run to a written protocol.</p></li>
       <li><h3>Label and check</h3><p>Actions, objects and contact events are annotated, then reviewed against a QA sample.</p></li>
       <li><h3>Deliver</h3><p>Data arrives in your format with documentation, licence terms and a quality report.</p></li>
     </ol>
@@ -334,11 +326,11 @@ home = f'''<section class="hero">
       <li>Consent and a lawful basis before any recording</li>
       <li>Only the data the task needs, used only for its stated purpose</li>
       <li>Written contributor agreements and fair pay</li>
-      <li>Safety protocols for people, equipment and robots</li>
+      <li>Safety protocols for people and equipment</li>
       <li>Access controls, encryption and secure storage</li>
       <li>Documented ownership and licence for every dataset</li>
       <li>Controlled cross-border transfers</li>
-      <li>Human oversight of any physical robot operation</li>
+      <li>Data kept only as long as needed, then deleted</li>
     </ul>
   </div>
 </section>
@@ -354,9 +346,9 @@ offerings("What we capture", "Programmes are designed around the skill you want 
     ("Egocentric recording", "Wearable head and chest cameras capture tasks from the worker's own view, the closest match to a robot's camera."),
     ("Third-person and multi-camera", "Calibrated fixed cameras record the same task from several angles for 3D reconstruction and pose estimation."),
     ("Human demonstrations", "Scripted and unscripted task runs for imitation learning, with repeated trials and controlled variation."),
-    ("Teleoperation sessions", "Operators drive robot arms or leader-follower rigs, producing demonstrations already in the robot's action space."),
+    ("Protocols and quality control", "Written capture protocols, session checklists and spot checks so every recording meets the brief."),
     ("Field and on-site capture", "Collection in real kitchens, workshops, warehouses, farms and shop floors, not only in a studio."),
-    ("Contributor programmes", "Recruitment, training and management of data contributors, demonstrators and operators across India."),
+    ("Contributor programmes", "Recruitment, training and management of data contributors and demonstrators across India."),
 ]) + chips_section("Sensors and signals",
     "Choose the modalities your model needs. Every stream is time-synchronised and documented.",
     ["RGB video", "Depth", "LiDAR", "IMU", "Audio", "Hand and wrist pose", "Force and touch", "Motion capture", "Position", "Environment metadata"]) + \
@@ -401,62 +393,23 @@ offerings("What we provide", "", [
   </div>
 </section>''' + related("annotation.html") + cta("Get your data labelled", "Send a sample of your footage and the labels you need. We will run a short pilot and share the results.")
 
-teleop = page_hero("teleoperation.html", "Teleoperation",
-    "Trained operators control robots remotely to collect demonstrations, run trials and keep a human in the loop. This is the next stage of our work, built on our data programmes.",
-    [("Best for", "Robotics companies that need demonstrations at scale"),
-     ("Delivered as", "Operator hours, demonstration datasets, teleoperation setups")]) + \
-offerings("What we are building", "", [
-    ("Teleoperation services", "Operators trained on your robot and task, working in shifts from our centres in India."),
-    ("Demonstration capture", "Recorded teleoperated demonstrations, ready for imitation and robot learning."),
-    ("Leader-follower systems", "Setups where an operator's movements on a leader arm drive the follower robot directly."),
-    ("Teleoperation interfaces", "Software and hardware that connect operators to robots over local or remote networks."),
-    ("Human-in-the-loop operation", "People supervising and correcting autonomous systems when they need help."),
-    ("Remote robot data services", "Robot-human interaction data and demonstrations for domestic and international clients."),
-]) + f'''<section class="section section-mist">
-  <div class="wrap split">
-    <div>
-      <h2>Safety comes before any robot moves</h2>
-      <p>Physical safety, human oversight and the right permissions are checked before we operate robots outside controlled environments.</p>
-    </div>
-    <ul class="ticks">
-      <li>Written safety protocol for every setup</li>
-      <li>Site induction and training for operators</li>
-      <li>Anyone can stop an activity over a safety concern</li>
-      <li>Protective measures where tasks need them</li>
-    </ul>
-  </div>
-</section>''' + related("teleoperation.html") + cta("Talk to us about teleoperation", "If you need operators or demonstration data for your robot, we would like to hear about the platform and task.", "Talk to us")
-
-phys = page_hero("physical-ai.html", "Robotics and Physical AI",
-    "We research and build AI that perceives, reasons about and acts in the physical world, working with the data we collect and the robots our clients use.",
-    [("Best for", "Robotics companies, research labs, industrial partners"),
-     ("Delivered as", "Research, prototypes, engineering services, licences")]) + \
-offerings("Areas of work", "", [
-    ("Robot perception", "Computer vision models that recognise objects, hands, people and scenes from a robot's camera."),
-    ("Manipulation and control", "Software for grasping, handling and placing objects, and for planning robot motion."),
-    ("Robot learning", "Imitation learning and reinforcement learning using human and teleoperated demonstrations."),
-    ("Navigation", "Models and systems that help mobile robots move safely through real spaces."),
-    ("Robotic hardware", "Contribution to robotic arms, mobile robots, collaborative robots and humanoid platforms."),
-    ("Engineering services", "Robotics, AI, computer vision, machine learning, data engineering and simulation engineering for hire."),
-]) + chips_section("Platforms we work with",
-    "Our services adapt to the hardware you already use.",
-    ["Robotic arms", "Mobile robots", "Humanoids", "Industrial robots", "Collaborative robots", "Service robots", "Autonomous systems"]) + \
-related("physical-ai.html") + cta("Working on a robot?", "Tell us what it needs to do. We can help with the data, the models or the engineering.")
-
-ais = page_hero("ai-services.html", "Software and AI services",
-    "We build the software that sits around physical AI: data pipelines, annotation tools, simulation and the AI applications that use them.",
-    [("Best for", "Companies building or adopting AI systems"),
-     ("Delivered as", "Custom software, platforms, consulting, licences")]) + \
-offerings("What we build", "", [
-    ("Data pipelines and management", "Systems to ingest, store, version and serve large multimodal datasets."),
-    ("Annotation platforms", "Labelling tools configured for video, sensor and action data."),
-    ("AI and computer vision models", "Machine learning models built, trained and tested for your use case."),
-    ("Simulation and digital twins", "Virtual environments that mirror real spaces for testing and training robots."),
-    ("APIs, SDKs and cloud platforms", "Developer tools and services that make your data and models easy to use."),
-    ("Enterprise AI solutions", "AI applied to business problems, from integration to deployment."),
-    ("Consulting and contract R&D", "Research, testing, validation, model evaluation and technology integration."),
-    ("Technology licensing", "Licences for our software, algorithms and datasets."),
-]) + related("ai-services.html") + cta("Have a software problem to solve?", "Describe what you are building and where you are stuck. We will suggest a practical next step.")
+ais = page_hero("software.html", "Software and IT services",
+    "We design and build websites, mobile apps and automations that save your team time, from the first sketch to launch and ongoing support.",
+    [("Best for", "Small businesses, startups and growing teams"),
+     ("Delivered as", "Websites, mobile apps, automations and support")]) + \
+offerings("What we build", "Practical software for running and growing a business.", [
+    ("Website design and development", "Fast, mobile-friendly business websites and landing pages that are easy for you to update."),
+    ("Online stores", "E-commerce sites with product catalogues, payments and order management."),
+    ("Mobile app development", "Android and iOS apps for your customers or your own team."),
+    ("Task and workflow automation", "Repetitive work handled automatically, from data entry and reminders to reports."),
+    ("Business tools and dashboards", "Simple internal tools, forms and dashboards built around how your team works."),
+    ("Integrations", "Your website, apps, spreadsheets, CRM and payment systems connected so data flows between them."),
+    ("Hosting, maintenance and support", "Updates, backups, monitoring and fixes after launch, so things keep working."),
+    ("Redesigns and upgrades", "Older websites and apps refreshed, sped up and made easier to use."),
+]) + chips_section("What we automate",
+    "If your team does it by hand every week, it can probably be automated.",
+    ["Lead capture and follow-up", "Invoices and payment reminders", "Email and WhatsApp notifications", "Reports and dashboards", "Data entry", "Spreadsheet workflows", "Appointment booking", "Order and stock updates"]) + \
+related("software.html") + cta("Have a website, app or process in mind?", "Tell us what you want to build or automate. We will suggest a practical plan and a quote.", "Start a project")
 
 interiors = page_hero("interiors.html", "Interior design",
     "We plan, design and deliver interiors for homes, offices and commercial spaces, from first layout to final installation.",
@@ -517,8 +470,8 @@ about = f'''<section class="page-hero">
     </div>
     <div class="prose">
       <p>Language models learned from text that already existed. Robots have no such library. To learn how to fold, pour, lift or assemble, they need recordings of people doing those things, carefully labelled, in large volumes.</p>
-      <p>India has the people, the range of real working environments and the engineering talent to produce that data well. Unifour is built to do it responsibly, with consent, fair pay and safety at the centre, and to grow from data capture into teleoperation and robotics.</p>
-      <p>Alongside this, the company runs interior design and trading services, drawing on the founders' wider experience.</p>
+      <p>India has the people, the range of real working environments and the engineering talent to produce that data well. Unifour is built to do it responsibly, with consent, fair pay and safety at the centre.</p>
+      <p>Alongside this, the company builds websites, mobile apps and automations, and runs interior design and trading services, drawing on the founders' wider experience.</p>
     </div>
   </div>
 </section>
@@ -647,7 +600,7 @@ legal = f'''<section class="page-hero">
 
       <h2 id="disclaimer">3. Disclaimer</h2>
       <p>The content of this website is for general information about our business and services. We try to keep it accurate and current, but we do not guarantee that it is complete, error-free or up to date.</p>
-      <p>Nothing on this website is an offer, a binding commitment or professional advice. Services described here, including those marked as areas we are expanding into, are subject to availability, a written agreement and any approvals the work requires. Examples and illustrations are for explanation only and are not client data.</p>
+      <p>Nothing on this website is an offer, a binding commitment or professional advice. Services described here are subject to availability, a written agreement and any approvals the work requires. Examples and illustrations are for explanation only and are not client data.</p>
       <p>To the extent permitted by law, Zenith Unifour Services LLP is not liable for any loss arising from use of, or reliance on, this website.</p>
 
       <h2 id="ip">4. Intellectual property</h2>
@@ -675,15 +628,13 @@ legal = f'''<section class="page-hero">
 
 PAGES = [
     ("index.html", "Home", "Unifour (Zenith Unifour Services LLP) captures, labels and evaluates real-world human activity data for robotics and embodied AI, from India for clients worldwide.", home),
-    ("human-data.html", "Human data capture", "Egocentric, multi-camera and teleoperated human demonstration data for robotics and embodied AI.", human),
+    ("human-data.html", "Human data capture", "Egocentric and multi-camera human demonstration data for robotics and embodied AI.", human),
     ("annotation.html", "Annotation and evaluation", "Atomic-action labelling, quality assurance, benchmarks and model evaluation for physical-world data.", annot),
-    ("teleoperation.html", "Teleoperation", "Trained teleoperators, demonstration capture and human-in-the-loop robotics from India.", teleop),
-    ("physical-ai.html", "Robotics and Physical AI", "Robot perception, manipulation, robot learning and robotics engineering services.", phys),
-    ("ai-services.html", "Software and AI services", "Data pipelines, annotation platforms, simulation, digital twins and AI consulting.", ais),
+    ("software.html", "Software and IT services", "Website design and development, mobile apps, task and workflow automation, integrations and support.", ais),
     ("interiors.html", "Interior design", "Interior design, space planning, 3D visualisation, procurement and execution for homes and businesses.", interiors),
     ("trading.html", "Trading and import/export", "Import, export, sourcing and supply of technology equipment, interior products and industrial goods.", trading),
     ("about.html", "About", "About Unifour, the brand of Zenith Unifour Services LLP, and its founding partners.", about),
-    ("contact.html", "Contact", "Contact Unifour (Zenith Unifour Services LLP) about data, robotics, software, interiors or trading.", contact),
+    ("contact.html", "Contact", "Contact Unifour (Zenith Unifour Services LLP) about data, software, interiors or trading.", contact),
     ("legal.html", "Legal notice and privacy", "Legal notice: Unifour and unifour.in are operated by Zenith Unifour Services LLP. Disclaimer and privacy information.", legal),
 ]
 for slug, title, desc, body in PAGES:
