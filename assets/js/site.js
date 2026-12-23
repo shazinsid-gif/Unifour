@@ -40,6 +40,8 @@
     var err = form.querySelector(".form-error");
     var btn = form.querySelector('button[type="submit"]');
     var sent = form.querySelector(".form-sent");
+    var sentTitle = sent.querySelector("h3"), sentText = sent.querySelector("p");
+    var attempt = 0;
     var to = form.getAttribute("action").split("/").pop();
     var showFields = function (on) {
       for (var i = 0; i < form.children.length; i++) {
@@ -86,25 +88,34 @@
     var send = function (consentAt) {
       var f = form.elements;
       var name = f.name.value.trim(), email = f.email.value.trim(), msg = f.message.value.trim();
-      btn.disabled = true; btn.textContent = "Sending…";
       var org = f.org.value.trim(), area = f.area.value;
+      var data = new URLSearchParams({
+        _subject: "Website enquiry: " + area + " from " + name + (org ? " (" + org + ")" : ""),
+        _replyto: email, _template: "table", _captcha: "false",
+        Name: name, Email: email, Phone: f.phone.value.trim() || "Not given",
+        Organisation: org || "Not given", "About": area, Message: msg, Page: location.href,
+        "DPDP consent": "Given at " + consentAt + " (UTC) to privacy notice version " + form.dataset.notice +
+          ". Confirmed 18 or older, or parent/guardian."
+      });
+      // The form service can take a while to answer, so thank the visitor straight away and let the
+      // request finish in the background. If it fails, their text is still in the form and we say so.
+      sentTitle.textContent = "Thank you, " + name.split(/\s+/)[0];
+      sentText.textContent = "Your message is on its way to " + to + ". We will reply to " + email + ", usually within two working days.";
+      showFields(false); sent.focus();
+      var mine = ++attempt;
+      // Form-encoded body keeps this a "simple" request: no extra pre-check round trip to the server.
+      // keepalive lets the send finish even if the visitor closes the tab.
       fetch(form.dataset.endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({
-          _subject: "Website enquiry: " + area + " from " + name + (org ? " (" + org + ")" : ""),
-          _replyto: email, _template: "table", _captcha: "false",
-          Name: name, Email: email, Phone: f.phone.value.trim() || "Not given",
-          Organisation: org || "Not given", "About": area, Message: msg, Page: location.href,
-          "DPDP consent": "Given at " + consentAt + " (UTC) to privacy notice version " + form.dataset.notice +
-            ". Confirmed 18 or older, or parent/guardian."
-        })
+        method: "POST", body: data, keepalive: true,
+        headers: { "Accept": "application/json" }
       }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (res) {
           if (!res.ok || String(res.d.success) !== "true") throw new Error(res.d.message || "failed");
-          form.reset(); showFields(false); sent.focus();
+          if (mine === attempt && !sent.hidden) form.reset();
         })
         .catch(function (e) {
+          if (mine !== attempt) return;
+          showFields(true);
           var why = e && e.message && e.message !== "failed" && !/fetch|network|load/i.test(e.message) ? e.message : "";
           if (why && window.console) console.warn("Contact form: " + why);
           err.textContent = "";
@@ -114,8 +125,8 @@
             : "The message did not send. Check your connection and try again, or email us at "));
           var a = document.createElement("a"); a.href = "mailto:" + to; a.textContent = to;
           err.appendChild(a); err.appendChild(document.createTextNode("."));
-        })
-        .then(function () { btn.disabled = false; btn.textContent = "Send message"; });
+          err.scrollIntoView({ block: "center" });
+        });
     };
     form.querySelector("[data-reset]").addEventListener("click", function () {
       showFields(true); form.elements.name.focus();
