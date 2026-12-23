@@ -139,10 +139,31 @@ def page(slug, title, desc, body, current=None):
 </main>
 {footer()}
 <script src="assets/js/site.js?v={V}" defer></script>
+<script src="assets/js/scenes.js?v={V}" defer></script>
 </body>
 </html>
 '''
     (OUT / slug).write_text(html, encoding="utf-8")
+
+
+SCENES = {
+    "human-data.html": ("sensors", "Five synchronised sensor streams scrolling past a playhead: RGB frames, depth, IMU, audio and hand pose.", "Every stream is captured on one clock, so video, motion and sound line up frame by frame."),
+    "annotation.html": ("annotate", "A recorded clip being labelled: a playhead sweeps a timeline and fills in action, contact, object and outcome tracks, then a QA agreement score counts up.", "A clip is split into atomic actions, contact events and an outcome, then checked by a reviewer."),
+    "teleoperation.html": ("teleop", "An operator moves a leader arm and a follower robot arm copies the motion a fraction of a second later over the network.", "The follower robot mirrors the operator's leader arm, recording every move as a demonstration."),
+    "physical-ai.html": ("robot", "A robot arm detects three objects, plans a path to each, picks them up one by one and places them in a bin.", "Perception, planning and manipulation working together on a simple pick-and-place task."),
+    "ai-services.html": ("pipeline", "A data pipeline with five stages, ingest, clean, label, train and evaluate, with records flowing between them and an evaluation score rising over time.", "Data moves through ingest, cleaning, labelling and training while evaluation tracks model quality."),
+    "interiors.html": ("plan", "A floor plan being drawn: walls appear, then dimensions, then kitchen, sofa, table, bed and wardrobe are placed.", "From walls and dimensions to a furnished layout, before any work starts on site."),
+    "trading.html": ("routes", "An illustrative map with shipments moving along routes between India and the Gulf, Europe, East Asia, Africa and the Americas.", "Illustrative routes: goods sourced into India and supplied out of it."),
+    "about.html": ("partners", "Four nodes, strategy, technology, operations and finance, connected to a centre labelled unifour, with pulses moving between them.", "Four founders and four disciplines, working as one company."),
+}
+
+
+def scene_fig(slug):
+    name, aria, cap = SCENES[slug]
+    return f'''<figure class="scene" data-scene="{name}">
+      <div class="vf-screen"><div class="vf-frame"></div><svg viewBox="0 0 480 360" role="img" aria-label="{aria}"></svg></div>
+      <figcaption class="vf-caption">{cap}</figcaption>
+    </figure>'''
 
 
 def page_hero(slug, title, lede, facts):
@@ -156,7 +177,8 @@ def page_hero(slug, title, lede, facts):
       <h1>{title}</h1>
       <p class="lede">{lede}</p>
     </div>
-    <dl class="facts">
+    {scene_fig(slug)}
+    <dl class="facts-strip">
       <div><dt>Status</dt><dd><span class="status{status_cls}">{ {"core": "Current focus", "next": "Expanding into", "also": "Available now"}[kind] }</span></dd></div>
       {rows}
     </dl>
@@ -450,7 +472,7 @@ offerings("Services", "", [
     ("Design consultancy", "Advice on layout, materials and finishes for your own team or contractor."),
     ("AI-assisted design", "Digital and AI-assisted visualisation to explore options quickly."),
 ]) + f'''<section class="section section-mist">
-  <div class="wrap"><p class="note">Work that needs a professional registration, licence or statutory approval is carried out only by suitably qualified people or firms, after the required permissions are in place.</p></div>
+  <div class="wrap two-col"><div><h2>Licensed work</h2></div><p class="note">Work that needs a professional registration, licence or statutory approval is carried out only by suitably qualified people or firms, after the required permissions are in place.</p></div>
 </section>''' + related("interiors.html") + cta("Planning a space?", "Share the location, size and what you have in mind. We will arrange a first conversation.", "Book a consultation")
 
 trading = page_hero("trading.html", "Trading and import/export",
@@ -468,7 +490,7 @@ offerings("What we do", "", [
     "Other lawful goods are considered on request.",
     ["Robotics equipment", "Sensors and cameras", "Computers and peripherals", "Electronic and electrical goods", "Software products", "Furniture and interior products", "Industrial products", "Machinery and equipment", "Consumer products"]) + \
 f'''<section class="section">
-  <div class="wrap"><p class="note">Trading is carried out under the applicable registrations, such as GST and the Import Export Code, and any sector-specific approvals the goods require.</p></div>
+  <div class="wrap two-col"><div><h2>Registrations</h2></div><p class="note">Trading is carried out under the applicable registrations, such as GST and the Import Export Code, and any sector-specific approvals the goods require.</p></div>
 </section>''' + related("trading.html") + cta("Need something sourced?", "Tell us the product, quantity and destination. We will come back with options and pricing.", "Request a quote")
 
 # ------------------------------------------------------------------ about
@@ -478,10 +500,10 @@ about = f'''<section class="page-hero">
       <h1>About Unifour</h1>
       <p class="lede">Unifour is an Indian company focused on Physical AI: the data, people and systems that help machines learn to work in the real world. Four founders, one company, several lines of business.</p>
     </div>
-    <dl class="facts">
+    {scene_fig("about.html")}
+    <dl class="facts-strip">
       <div><dt>Brand name</dt><dd>Unifour</dd></div>
       <div><dt>Registered name</dt><dd>Zenith Unifour Services LLP</dd></div>
-      <div><dt>Legal form</dt><dd>Limited liability partnership, India</dd></div>
       <div><dt>LLPIN</dt><dd>{LLPIN}</dd></div>
     </dl>
   </div>
@@ -491,6 +513,7 @@ about = f'''<section class="page-hero">
   <div class="wrap split">
     <div>
       <h2>Why we exist</h2>
+      <p>Robots need to learn from people. We collect that knowledge carefully, in India, for teams worldwide.</p>
     </div>
     <div class="prose">
       <p>Language models learned from text that already existed. Robots have no such library. To learn how to fold, pour, lift or assemble, they need recordings of people doing those things, carefully labelled, in large volumes.</p>
@@ -578,6 +601,12 @@ legal = f'''<section class="page-hero">
       <h1>Legal notice and privacy</h1>
       <p class="lede">Who operates this website, what the name Unifour refers to, and how we handle information. Last updated {UPDATED}.</p>
     </div>
+    <dl class="facts">
+      <div><dt>Registered name</dt><dd>Zenith Unifour Services LLP</dd></div>
+      <div><dt>Brand name</dt><dd>Unifour</dd></div>
+      <div><dt>Website</dt><dd>unifour.in</dd></div>
+      <div><dt>LLPIN</dt><dd>{LLPIN}</dd></div>
+    </dl>
   </div>
 </section>
 

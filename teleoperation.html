@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=202612231043">
+<link rel="stylesheet" href="assets/css/site.css?v=202612231116">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -43,7 +43,11 @@
       <h1>Teleoperation</h1>
       <p class="lede">Trained operators control robots remotely to collect demonstrations, run trials and keep a human in the loop. This is the next stage of our work, built on our data programmes.</p>
     </div>
-    <dl class="facts">
+    <figure class="scene" data-scene="teleop">
+      <div class="vf-screen"><div class="vf-frame"></div><svg viewBox="0 0 480 360" role="img" aria-label="An operator moves a leader arm and a follower robot arm copies the motion a fraction of a second later over the network."></svg></div>
+      <figcaption class="vf-caption">The follower robot mirrors the operator's leader arm, recording every move as a demonstration.</figcaption>
+    </figure>
+    <dl class="facts-strip">
       <div><dt>Status</dt><dd><span class="status is-next">Expanding into</span></dd></div>
       <div><dt>Best for</dt><dd>Robotics companies that need demonstrations at scale</dd></div><div><dt>Delivered as</dt><dd>Operator hours, demonstration datasets, teleoperation setups</dd></div>
     </dl>
@@ -119,6 +123,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=202612231043" defer></script>
+<script src="assets/js/site.js?v=202612231116" defer></script>
+<script src="assets/js/scenes.js?v=202612231116" defer></script>
 </body>
 </html>
