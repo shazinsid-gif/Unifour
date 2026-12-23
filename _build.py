@@ -11,6 +11,95 @@ LLPIN = "[to be added]"
 OFFICE = "[Registered office address to be added]"
 CITY = "Bhopal, Madhya Pradesh, India"
 UPDATED = "23 December 2026"
+SITE_URL = "https://unifour.in"   # address Google should treat as the real one
+LASTMOD = "2026-12-23"
+import json
+
+# Search titles (under 60 characters) and descriptions (under 160), chosen from keyword research
+SEO = {
+    "index.html": ("Unifour | Physical AI Data, Websites & Interiors in Bhopal",
+                   "Unifour (Zenith Unifour Services LLP), Bhopal: human data capture and annotation for AI, website and app development, interior design and trading."),
+    "human-data.html": ("Egocentric & Human Demonstration Data Collection | Unifour",
+                        "Egocentric, multi-camera and human demonstration data collection for robotics and embodied AI, captured with consent in India for teams worldwide."),
+    "annotation.html": ("Data Annotation Services for Video & Sensor Data | Unifour",
+                        "Data annotation services for video and sensor data: atomic-action labels, contact events, QA, benchmarks and model evaluation, from India."),
+    "software.html": ("Website & App Development, Automation in Bhopal | Unifour",
+                      "Website design and development, Android and iOS apps, WhatsApp and workflow automation for businesses in Bhopal and across India."),
+    "interiors.html": ("Interior Designer in Bhopal for Homes & Offices | Unifour",
+                       "Interior design in Bhopal for homes, offices and shops: space planning, 3D visuals, modular kitchens, furniture, procurement and execution."),
+    "trading.html": ("Import Export Company in Bhopal, India | Unifour",
+                     "Import, export, sourcing and supply of technology equipment, electronics, interior products and industrial goods from Bhopal, India."),
+    "about.html": ("About Unifour | Zenith Unifour Services LLP, Bhopal",
+                   "About Unifour, the brand of Zenith Unifour Services LLP in Bhopal, India: what we do, why we do it and the four founding partners."),
+    "contact.html": ("Contact Unifour | Bhopal, India",
+                     "Contact Unifour (Zenith Unifour Services LLP) in Bhopal about data, websites and apps, interiors or trading. Email info@unifour.in or call +91 94250 77779."),
+    "legal.html": ("Legal Notice & Privacy | Unifour",
+                   "Legal notice: Unifour and unifour.in are operated by Zenith Unifour Services LLP. Disclaimer and privacy information."),
+}
+
+SERVICE_TYPE = {
+    "human-data.html": "Egocentric and human demonstration data collection",
+    "annotation.html": "Data annotation and AI model evaluation",
+    "software.html": "Website development, mobile app development and business automation",
+    "interiors.html": "Interior design",
+    "trading.html": "Import, export and trading",
+}
+
+FAQS = {
+    "human-data.html": [
+        ("Where do you collect data?", "We are based in India and can run capture in studios and in real working environments such as kitchens, workshops and warehouses. Programmes are planned for clients anywhere in the world."),
+        ("How do you handle contributor consent?", "Every contributor gets a clear notice and signs a written agreement before recording. We collect only what the task needs and pay contributors fairly for their time."),
+        ("What formats do you deliver?", "We agree formats at the start. Typically you receive time-synchronised video and sensor streams with metadata, documentation and licence terms."),
+    ],
+    "software.html": [
+        ("Do you build websites for small businesses in Bhopal?", "Yes. We design and build websites for businesses in Bhopal and across India, from simple company sites to online stores, and we can maintain them after launch."),
+        ("Can you build Android and iOS apps?", "Yes. We build mobile apps for Android and iOS, for your customers or for your own team, and connect them to your existing systems."),
+        ("What is WhatsApp automation?", "WhatsApp automation sends messages such as order updates, reminders and answers to common questions automatically, using the official WhatsApp Business platform. We can set it up and connect it to your website or CRM."),
+        ("Do you look after the website after launch?", "Yes. We offer hosting, updates, backups, monitoring and fixes so your website or app keeps working."),
+    ],
+    "interiors.html": [
+        ("Do you design homes and offices in Bhopal?", "Yes. We are based in Bhopal and design homes, offices, shops and other commercial spaces. Projects in other cities are possible by arrangement."),
+        ("Can you design modular kitchens and wardrobes?", "Yes. Kitchens, wardrobes and other built-in furniture are designed to measure as part of a project, and we can arrange supply and installation."),
+        ("Will I see the design before work starts?", "Yes. We share layouts and 3D visuals so you can review and change the design before anything is built."),
+        ("Do you only design, or also carry out the work?", "Both. You can take the design to your own contractor, or we can manage procurement and site work for you."),
+    ],
+}
+
+
+def faq_section(slug, mist=False):
+    items = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in FAQS[slug])
+    return f'''<section class="section{' section-mist' if mist else ''}">
+  <div class="wrap two-col">
+    <div><h2>Common questions</h2></div>
+    <div class="faq">{items}</div>
+  </div>
+</section>'''
+
+
+def schema(slug, title):
+    org = {
+        "@type": "Organization", "@id": SITE_URL + "/#org",
+        "name": "Unifour", "legalName": "Zenith Unifour Services LLP", "alternateName": "Zenith Unifour Services LLP",
+        "url": SITE_URL + "/", "logo": SITE_URL + "/assets/unifour-logo.png",
+        "email": EMAIL, "telephone": PHONE_TEL,
+        "address": {"@type": "PostalAddress", "addressLocality": "Bhopal", "addressRegion": "Madhya Pradesh", "addressCountry": "IN"},
+        "areaServed": ["IN", "Worldwide"],
+        "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": EMAIL, "telephone": PHONE_TEL, "areaServed": "IN", "availableLanguage": ["en", "hi"]},
+    }
+    graph = [org, {"@type": "WebSite", "@id": SITE_URL + "/#website", "url": SITE_URL + "/", "name": "Unifour", "publisher": {"@id": SITE_URL + "/#org"}, "inLanguage": "en-IN"}]
+    url = SITE_URL + "/" + ("" if slug == "index.html" else slug)
+    graph.append({"@type": "WebPage", "@id": url + "#page", "url": url, "name": SEO[slug][0], "description": SEO[slug][1], "isPartOf": {"@id": SITE_URL + "/#website"}, "inLanguage": "en-IN"})
+    if slug != "index.html":
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL + "/"},
+            {"@type": "ListItem", "position": 2, "name": title, "item": url}]})
+    if slug in SERVICE_TYPE:
+        graph.append({"@type": "Service", "name": title, "serviceType": SERVICE_TYPE[slug], "url": url,
+                      "provider": {"@id": SITE_URL + "/#org"},
+                      "areaServed": {"@type": "City", "name": "Bhopal"} if slug in ("interiors.html",) else ["IN", "Worldwide"]})
+    if slug in FAQS:
+        graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQS[slug]]})
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
 
 GROUPS = [
     ("Our focus now", "core", [
@@ -43,8 +132,8 @@ def header(current):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Unifour home">
-      <img src="assets/unifour-logo.png" alt="" width="589" height="727">
+    <a class="brand" href="./" aria-label="Unifour home">
+      <img src="assets/unifour-logo-sm.png" alt="" width="72" height="88">
       <span class="brand-text"><span class="brand-name">Unifour</span><span class="brand-legal">Zenith Unifour Services LLP</span></span>
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span>Menu</span></button>
@@ -70,7 +159,7 @@ def footer():
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand">
-        <img src="assets/unifour-logo-light.png" alt="Unifour" width="589" height="727">
+        <img src="assets/unifour-logo-light-sm.png" alt="Unifour" width="76" height="94">
         <p>Physical-world data for teams building robots and embodied AI, plus software, interiors and trading. Based in India, working worldwide.</p>
       </div>
       <div>
@@ -107,8 +196,10 @@ def footer():
 </footer>'''
 
 
-def page(slug, title, desc, body, current=None):
-    full_title = f"{title} | Unifour" if slug != "index.html" else "Unifour | Physical-world data for robotics and embodied AI"
+def page(slug, title, desc, body, current=None, noindex=False):
+    full_title, desc = SEO.get(slug, (f"{title} | Unifour", desc))
+    url = SITE_URL + "/" + ("" if slug == "index.html" else slug)
+    ld = "" if noindex else f'<script type="application/ld+json">\n{schema(slug, title)}\n</script>\n'
     html = f'''<!DOCTYPE html>
 <html lang="en-IN">
 <head>
@@ -116,11 +207,24 @@ def page(slug, title, desc, body, current=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{full_title}</title>
 <meta name="description" content="{desc}">
+{'<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{url}">'}
+<meta name="theme-color" content="#0F2B43">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="Unifour (Zenith Unifour Services LLP)">
 <meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:site_name" content="Unifour (Zenith Unifour Services LLP)">
-<link rel="canonical" href="https://unifour.in/{'' if slug == 'index.html' else slug}">
-<link rel="icon" href="assets/unifour-logo.png">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE_URL}/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{full_title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{SITE_URL}/assets/og-image.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+{ld}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -165,7 +269,7 @@ def page_hero(slug, title, lede, facts):
     return f'''<section class="page-hero">
   <div class="wrap">
     <div>
-      <a class="crumb" href="index.html#work">{g}</a>
+      <a class="crumb" href="./#work">{g}</a>
       <h1>{title}</h1>
       <p class="lede">{lede}</p>
     </div>
@@ -339,7 +443,7 @@ home = f'''<section class="hero">
 
 # ------------------------------------------------------------------ service pages
 human = page_hero("human-data.html", "Human data capture",
-    "We record people doing real physical tasks, from their own point of view and from around them, so robots and AI models can learn how the work is actually done.",
+    "We collect egocentric and multi-camera data of people doing real physical tasks, so robots and AI models can learn how the work is actually done.",
     [("Best for", "Robotics labs, embodied AI teams, research groups"),
      ("Delivered as", "Synchronised video and sensor streams with metadata")]) + \
 offerings("What we capture", "Programmes are designed around the skill you want a model to learn.", [
@@ -355,7 +459,7 @@ offerings("What we capture", "Programmes are designed around the skill you want 
 chips_section("Task domains",
     "We can set up capture for household, commercial and industrial work.",
     ["Household tasks", "Manipulation", "Navigation", "Manufacturing", "Logistics and warehousing", "Retail", "Agriculture", "Inspection", "Service robotics", "Research"], mist=False) + \
-related("human-data.html") + cta("Plan a capture programme", "Share the task, the environment and the hours of data you need. We will send a protocol and quote.")
+faq_section("human-data.html", mist=True) + related("human-data.html") + cta("Plan a capture programme", "Share the task, the environment and the hours of data you need. We will send a protocol and quote.")
 
 annot = page_hero("annotation.html", "Annotation and evaluation",
     "Raw footage is only useful once it is labelled consistently. We turn recordings into structured, checked datasets and test how models perform on them.",
@@ -394,7 +498,7 @@ offerings("What we provide", "", [
 </section>''' + related("annotation.html") + cta("Get your data labelled", "Send a sample of your footage and the labels you need. We will run a short pilot and share the results.")
 
 ais = page_hero("software.html", "Software and IT services",
-    "We design and build websites, mobile apps and automations that save your team time, from the first sketch to launch and ongoing support.",
+    "We design and build websites, mobile apps and automations for businesses in Bhopal and across India, from the first sketch to launch and ongoing support.",
     [("Best for", "Small businesses, startups and growing teams"),
      ("Delivered as", "Websites, mobile apps, automations and support")]) + \
 offerings("What we build", "Practical software for running and growing a business.", [
@@ -409,16 +513,16 @@ offerings("What we build", "Practical software for running and growing a busines
 ]) + chips_section("What we automate",
     "If your team does it by hand every week, it can probably be automated.",
     ["Lead capture and follow-up", "Invoices and payment reminders", "Email and WhatsApp notifications", "Reports and dashboards", "Data entry", "Spreadsheet workflows", "Appointment booking", "Order and stock updates"]) + \
-related("software.html") + cta("Have a website, app or process in mind?", "Tell us what you want to build or automate. We will suggest a practical plan and a quote.", "Start a project")
+faq_section("software.html", mist=True) + related("software.html") + cta("Have a website, app or process in mind?", "Tell us what you want to build or automate. We will suggest a practical plan and a quote.", "Start a project")
 
-interiors = page_hero("interiors.html", "Interior design",
-    "We plan, design and deliver interiors for homes, offices and commercial spaces, from first layout to final installation.",
+interiors = page_hero("interiors.html", "Interior design in Bhopal",
+    "We plan, design and deliver interiors for homes, offices and commercial spaces in Bhopal, from the first layout to final installation.",
     [("Best for", "Homeowners, offices, retail, hospitality and institutions"),
      ("Delivered as", "Design, 3D visuals, procurement, execution")]) + \
 offerings("Services", "", [
     ("Space planning and interior design", "Layouts and design concepts that fit how the space will be used."),
     ("Residential and commercial interiors", "Homes, offices, retail, hospitality and institutional spaces."),
-    ("Furniture and fixture design", "Custom pieces designed for the space and made to measure."),
+    ("Furniture, kitchens and wardrobes", "Custom furniture, modular kitchens and wardrobes, designed for the space and made to measure."),
     ("3D visualisation and CAD", "Realistic 3D views and technical drawings so you can see the result before work begins."),
     ("Procurement and sourcing", "Furniture, fittings, furnishings and lighting sourced and supplied."),
     ("Project management and execution", "Site work managed directly or through trusted contractors, to schedule and budget."),
@@ -426,10 +530,10 @@ offerings("Services", "", [
     ("AI-assisted design", "Digital and AI-assisted visualisation to explore options quickly."),
 ]) + f'''<section class="section section-mist">
   <div class="wrap two-col"><div><h2>Licensed work</h2></div><p class="note">Work that needs a professional registration, licence or statutory approval is carried out only by suitably qualified people or firms, after the required permissions are in place.</p></div>
-</section>''' + related("interiors.html") + cta("Planning a space?", "Share the location, size and what you have in mind. We will arrange a first conversation.", "Book a consultation")
+</section>''' + faq_section("interiors.html") + related("interiors.html") + cta("Planning a space?", "Share the location, size and what you have in mind. We will arrange a first conversation.", "Book a consultation")
 
 trading = page_hero("trading.html", "Trading and import/export",
-    "We source, import, export and supply technology equipment, interior products and industrial goods for businesses in India and abroad.",
+    "We are an import and export company based in Bhopal. We source and supply technology equipment, interior products and industrial goods for businesses in India and abroad.",
     [("Best for", "Businesses, labs, contractors and distributors"),
      ("Delivered as", "Sourcing, supply, distribution, agency")]) + \
 offerings("What we do", "", [
@@ -639,4 +743,7 @@ PAGES = [
 ]
 for slug, title, desc, body in PAGES:
     page(slug, title, desc, body)
-print("built", len(PAGES), "pages")
+urls = "".join(f"  <url><loc>{SITE_URL}/{'' if slug == 'index.html' else slug}</loc><lastmod>{LASTMOD}</lastmod></url>\n" for slug, *_ in PAGES)
+(OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
+(OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+print("built", len(PAGES), "pages, sitemap.xml and robots.txt")
