@@ -541,7 +541,7 @@ contact = f'''<section class="page-hero">
       <p class="form-error" role="alert"></p>
       <div>
         <button class="btn btn-primary" type="submit">Write email</button>
-        <p class="field hint" style="margin-top:.75rem"><span class="hint">This opens your email app with the message filled in. Nothing is sent until you press send there.</span></p>
+        <p class="form-hint">This opens your email app with the message filled in. Nothing is sent until you press send there.</p>
       </div>
     </form>
   </div>

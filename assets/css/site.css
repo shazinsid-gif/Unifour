@@ -321,14 +321,23 @@ p { margin: 0 0 1em; }
 .form { display: grid; gap: 1.1rem; }
 .field label { display: block; font-weight: 600; margin-bottom: .4rem; }
 .field input, .field select, .field textarea {
-  width: 100%; font: inherit; color: var(--navy);
-  padding: .8rem .9rem; border: 1.5px solid #B9C7D0; border-radius: 6px; background: var(--white);
+  display: block; width: 100%; height: 3.25rem; margin: 0;
+  font: inherit; font-size: 1rem; line-height: 1.4; color: var(--navy);
+  padding: 0 .9rem; border: 1.5px solid #B9C7D0; border-radius: 6px; background-color: var(--white);
+  -webkit-appearance: none; appearance: none;
+}
+.field select {
+  padding-right: 2.6rem; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230F2B43' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right .95rem center; background-size: 12px 8px;
 }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(9,138,160,.2); }
-.field textarea { min-height: 9rem; resize: vertical; }
+.field textarea { height: auto; min-height: 9rem; padding: .8rem .9rem; resize: vertical; }
 .field .hint { font-size: .88rem; color: var(--slate); margin-top: .35rem; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
-.form-error { color: #A3391B; font-weight: 600; min-height: 1.5em; margin: 0; }
+.form-error { color: #A3391B; font-weight: 600; margin: 0; }
+.form-error:empty { display: none; }
+.form-hint { font-size: .88rem; line-height: 1.5; color: var(--slate); margin: .6rem 0 0; max-width: 52ch; }
 @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .field-row { grid-template-columns: 1fr; } }
 
