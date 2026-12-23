@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annotation and evaluation | Unifour</title>
+<meta name="description" content="Atomic-action labelling, quality assurance, benchmarks and model evaluation for physical-world data.">
+<meta property="og:title" content="Annotation and evaluation | Unifour">
+<meta property="og:description" content="Atomic-action labelling, quality assurance, benchmarks and model evaluation for physical-world data.">
+<meta property="og:site_name" content="Unifour (Zenith Unifour Services LLP)">
+<link rel="canonical" href="https://unifour.in/annotation.html">
+<link rel="icon" href="assets/unifour-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=202612231027">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Unifour home">
+      <img src="assets/unifour-logo.png" alt="" width="589" height="727">
+      <span>unifour</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span>Menu</span></button>
+    <nav id="site-nav" class="nav" aria-label="Main">
+      <div class="nav-menu">
+        <button type="button" aria-expanded="false" aria-controls="menu-panel" class="is-current">What we do</button>
+        <div class="menu-panel" id="menu-panel" hidden><div><h2>Our focus now</h2><ul><li><a href="human-data.html">Human data capture<small>Egocentric and demonstration data from real tasks</small></a></li><li><a href="annotation.html" aria-current="page">Annotation and evaluation<small>Action labels, QA, benchmarks and model testing</small></a></li></ul></div><div><h2>Building next</h2><ul><li><a href="teleoperation.html">Teleoperation<small>Trained operators and remote robot demonstrations</small></a></li><li><a href="physical-ai.html">Robotics and Physical AI<small>Perception, manipulation and robot learning R&D</small></a></li><li><a href="ai-services.html">Software and AI services<small>Pipelines, platforms, simulation and consulting</small></a></li></ul></div><div><h2>Also from Unifour</h2><ul><li><a href="interiors.html">Interior design<small>Spaces planned, visualised and delivered</small></a></li><li><a href="trading.html">Trading and import/export<small>Technology, equipment and interior products</small></a></li></ul></div></div>
+      </div>
+      <a href="about.html">About</a>
+      <a href="legal.html">Legal</a>
+      <a href="contact.html" class="nav-cta">Start a project</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <div>
+      <a class="crumb" href="index.html#work">Our focus now</a>
+      <h1>Annotation and evaluation</h1>
+      <p class="lede">Raw footage is only useful once it is labelled consistently. We turn recordings into structured, checked datasets and test how models perform on them.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Status</dt><dd><span class="status">Current focus</span></dd></div>
+      <div><dt>Best for</dt><dd>Teams training or benchmarking robot and vision models</dd></div><div><dt>Delivered as</dt><dd>Labelled datasets, benchmark sets and evaluation reports</dd></div>
+    </dl>
+  </div>
+</section><section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>What we provide</h2></div>
+    <dl class="offerings"><div><dt>Atomic-action labelling</dt><dd>Each task broken into short actions such as reach, grasp, lift and place, with start and end times.</dd></div><div><dt>Activity taxonomies</dt><dd>We build or adopt a label set for your domain and keep it consistent across annotators.</dd></div><div><dt>Object, contact and intent labels</dt><dd>Objects handled, contact events, intent, success or failure, near misses and spatial relationships.</dd></div><div><dt>Cleaning and quality assurance</dt><dd>Pre-processing, de-duplication, sampling reviews and agreement checks before anything ships.</dd></div><div><dt>Benchmarks and evaluation sets</dt><dd>Held-out datasets built to measure how a model performs on the tasks you care about.</dd></div><div><dt>Model testing and safety evaluation</dt><dd>Structured testing of model behaviour, including red-team and safety-focused evaluation.</dd></div><div><dt>Fine-tuning datasets</dt><dd>Customer-specific datasets prepared for training and fine-tuning your own models.</dd></div><div><dt>Simulation-aligned and synthetic data</dt><dd>Datasets matched to simulation environments and digital twins, and synthetic data where lawful.</dd></div></dl>
+  </div>
+</section><section class="section section-mist">
+  <div class="wrap two-col">
+    <div>
+      <h2>What a labelled clip looks like</h2>
+      <p>Each recording carries a clear, machine-readable description of what happened and when. Formats are agreed with you at the scoping stage.</p>
+      <p class="note">This is an illustrative example, not client data.</p>
+    </div>
+<pre class="record" aria-label="Example annotation record"><span class="c"># clip ego-01-0427, kitchen, right hand</span>
+<span class="k">task</span>: <span class="s">"move cup to tray"</span>
+<span class="k">segments</span>:
+  - reach    <span class="k">t</span>: 0.00 to 1.42
+  - grasp    <span class="k">t</span>: 1.42 to 2.10
+             <span class="k">contact</span>: thumb, index
+  - lift     <span class="k">t</span>: 2.10 to 3.05
+  - place    <span class="k">t</span>: 3.05 to 4.60
+             <span class="k">target</span>: tray
+  - release  <span class="k">t</span>: 4.60 to 5.20
+<span class="k">object</span>: cup
+<span class="k">outcome</span>: success
+<span class="k">qa</span>: reviewed, agreement 0.94</pre>
+  </div>
+</section><section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>Related services</h2></div>
+    <div class="related"><a href="human-data.html"><strong>Human data capture</strong><span>Egocentric and demonstration data from real tasks</span></a><a href="teleoperation.html"><strong>Teleoperation</strong><span>Trained operators and remote robot demonstrations</span></a><a href="physical-ai.html"><strong>Robotics and Physical AI</strong><span>Perception, manipulation and robot learning R&D</span></a></div>
+  </div>
+</section><section class="cta-band">
+  <div class="wrap">
+    <div><h2>Get your data labelled</h2><p>Send a sample of your footage and the labels you need. We will run a short pilot and share the results.</p></div>
+    <div class="actions"><a class="btn btn-primary" href="contact.html">Start a project</a></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/unifour-logo-light.png" alt="Unifour" width="589" height="727">
+        <p>Physical-world data and services for teams building robots and embodied AI. Based in India, working worldwide.</p>
+      </div>
+      <div>
+        <h2>Physical AI</h2>
+        <ul>
+          <li><a href="human-data.html">Human data capture</a></li>
+          <li><a href="annotation.html">Annotation and evaluation</a></li>
+          <li><a href="teleoperation.html">Teleoperation</a></li>
+          <li><a href="physical-ai.html">Robotics and Physical AI</a></li>
+          <li><a href="ai-services.html">Software and AI services</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Other services</h2>
+        <ul>
+          <li><a href="interiors.html">Interior design</a></li>
+          <li><a href="trading.html">Trading and import/export</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="about.html">About Unifour</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="legal.html">Legal notice and privacy</a></li>
+          <li><a href="mailto:hello@unifour.in">hello@unifour.in</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p><strong>Unifour is a brand name of Zenith Unifour Services LLP</strong>, a limited liability partnership registered in India under the Limited Liability Partnership Act, 2008 (LLPIN [to be added]). The domain unifour.in is owned and operated by Zenith Unifour Services LLP. All services, quotations, contracts and invoices are provided in that registered name. <a href="legal.html#name">Read the full notice</a>.</p>
+      <p>&copy; 2026 Zenith Unifour Services LLP</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/site.js?v=202612231027" defer></script>
+</body>
+</html>
