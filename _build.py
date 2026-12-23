@@ -13,6 +13,7 @@ CITY = "Bhopal, Madhya Pradesh, India"
 UPDATED = "23 December 2026"
 SITE_URL = "https://unifour.in"   # address Google should treat as the real one
 LASTMOD = "2026-12-23"
+NOTICE_VERSION = "2026-12-23"   # DPDP privacy notice version; change when the notice text changes
 import json
 
 # Search titles (under 60 characters) and descriptions (under 160), chosen from keyword research
@@ -635,7 +636,7 @@ contact = f'''<section class="page-hero">
         <li>Any format, sensor or standard you must meet</li>
       </ul>
     </div>
-    <form class="form" id="enquiry" action="https://formsubmit.co/{EMAIL}" method="POST" data-endpoint="https://formsubmit.co/ajax/{EMAIL}" novalidate>
+    <form class="form" id="enquiry" action="https://formsubmit.co/{EMAIL}" method="POST" data-endpoint="https://formsubmit.co/ajax/{EMAIL}" data-notice="{NOTICE_VERSION}" novalidate>
       <div class="field-row">
         <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
         <div class="field"><label for="f-org">Organisation <span class="opt">(optional)</span></label><input id="f-org" name="org" autocomplete="organization"></div>
@@ -650,7 +651,7 @@ contact = f'''<section class="page-hero">
       <p class="form-error" role="alert"></p>
       <div class="form-actions">
         <button class="btn btn-primary" type="submit">Send message</button>
-        <p class="form-hint">We reply from {EMAIL}, usually within two working days.</p>
+        <p class="form-hint">Before anything is sent, we will show you how we handle your personal data and ask for your consent. We reply from {EMAIL}, usually within two working days.</p>
       </div>
       <div class="form-sent" role="status" tabindex="-1" hidden>
         <h3>Message sent</h3>
@@ -660,6 +661,58 @@ contact = f'''<section class="page-hero">
     </form>
   </div>
 </section>'''
+
+# ------------------------------------------------------------------ DPDP notice
+# One source for the consent popup on the contact page and the privacy notice on the legal page.
+DPDP_NOTICE = [
+    ("Who is responsible for your data",
+     f"Zenith Unifour Services LLP, which trades as Unifour, is the Data Fiduciary for the details you send through this form, under the Digital Personal Data Protection Act, 2023 and the Digital Personal Data Protection Rules, 2025. We are based in {CITY}. Contact: <a href=\"mailto:{EMAIL}\">{EMAIL}</a>, <a href=\"tel:{PHONE_TEL}\">{PHONE}</a>."),
+    ("What we collect",
+     "Your name, email address, phone number (if you give it), organisation (if you give it), the topic you choose, your message, the page you sent it from, and the date and time you gave consent."),
+    ("Why we collect it",
+     "Only to reply to your enquiry and to discuss, quote for and arrange the service you ask about. We do not use these details for marketing, we do not sell or rent them, and we do not use them to train AI models."),
+    ("Who else handles it",
+     "FormSubmit (formsubmit.co) delivers the form to our inbox, and our email provider stores the message. They act as our data processors and may process it outside India, as the Act permits. We share your details with no one else unless the law requires it."),
+    ("How long we keep it",
+     "Until your enquiry is closed. We delete it within 12 months of our last contact with you, unless we enter into an agreement with you or the law requires us to keep it longer."),
+    ("Your rights",
+     f"You can withdraw consent at any time, as easily as you gave it, by emailing <a href=\"mailto:{EMAIL}?subject=Withdraw%20consent\">{EMAIL}</a> with the subject \"Withdraw consent\". We then stop using and delete your details, though we may no longer be able to help with your enquiry. Withdrawal does not affect what we did before it. You can also ask for a summary of the data we hold about you and who it was shared with, ask us to correct, complete, update or erase it, and nominate someone to act for you if you die or become unable to act."),
+    ("Complaints",
+     f"Send any grievance to <a href=\"mailto:{EMAIL}?subject=Data%20protection%20grievance\">{EMAIL}</a> with the subject \"Data protection grievance\". We will reply within 30 days. If you are not satisfied with our reply, you can complain to the Data Protection Board of India."),
+    ("Children",
+     "If you are under 18, a parent or lawful guardian must send this form for you."),
+    ("Language",
+     f"You can ask for this notice in Hindi or in another language listed in the Eighth Schedule to the Constitution by writing to <a href=\"mailto:{EMAIL}\">{EMAIL}</a>."),
+]
+
+
+def dpdp_items(tag="h3"):
+    return "".join(f"<{tag}>{h}</{tag}><p>{b}</p>" for h, b in DPDP_NOTICE)
+
+
+dpdp_dialog = f'''<dialog class="consent" id="dpdp" aria-labelledby="dpdp-title" aria-describedby="dpdp-intro">
+  <form method="dialog" class="consent-inner">
+    <header class="consent-head">
+      <h2 id="dpdp-title" tabindex="-1">Before we send your message</h2>
+      <p id="dpdp-intro">Your message contains personal data. Under the Digital Personal Data Protection Act, 2023, we need your consent to process it. Please read this notice and confirm below.</p>
+    </header>
+    <div class="consent-body" tabindex="0" aria-label="Privacy notice">
+      {dpdp_items()}
+      <p class="consent-more">The full notice is also on our <a href="legal.html#privacy-notice" target="_blank" rel="noopener">legal page</a>. Notice version {NOTICE_VERSION}.</p>
+    </div>
+    <footer class="consent-foot">
+      <label class="check"><input type="checkbox" name="adult" required> <span>I am 18 or older, or I am the parent or lawful guardian of the person this message is about.</span></label>
+      <label class="check"><input type="checkbox" name="agree" required> <span>I have read this notice and I consent to Zenith Unifour Services LLP processing the personal data listed above to reply to my enquiry.</span></label>
+      <div class="consent-actions">
+        <button class="btn btn-primary" type="button" data-consent disabled>Agree and send</button>
+        <button class="btn btn-ghost" type="button" data-cancel>Go back</button>
+      </div>
+    </footer>
+  </form>
+</dialog>'''
+
+contact = contact.replace("    </form>\n  </div>\n</section>", "    </form>\n  </div>\n</section>\n" + dpdp_dialog, 1)
+assert "id=\"dpdp\"" in contact
 
 # ------------------------------------------------------------------ legal
 legal = f'''<section class="page-hero">
@@ -725,7 +778,12 @@ legal = f'''<section class="page-hero">
 
       <h2 id="privacy">6. Privacy</h2>
       <p>This website does not use analytics or advertising cookies. Fonts are loaded from Google Fonts, which receives your IP address as part of that request.</p>
-      <p>When you use the contact form, your name, email, phone number (if given), organisation and message are passed to FormSubmit (formsubmit.co), a form-delivery service, which forwards them to us by email. We do not store form entries on this website. When you contact us by form or email, we use your name, contact details and message only to reply and to discuss the work you asked about. We keep this correspondence only as long as needed for that purpose and our legal obligations.</p>
+      <p>We do not store form entries on this website. The contact form sends your message only after you have read the privacy notice below and given consent.</p>
+      <div class="notice-box dpdp-notice" id="privacy-notice">
+        <h3 class="dpdp-title">Privacy notice for the contact form and enquiries</h3>
+        <p>This notice is given under section 5 of the Digital Personal Data Protection Act, 2023 and rule 3 of the Digital Personal Data Protection Rules, 2025. It also covers enquiries you send us by email or phone. Version {NOTICE_VERSION}.</p>
+        {dpdp_items("h4")}
+      </div>
       <p>Data collected in our Physical AI programmes, for example recordings of contributors, is handled under separate written agreements and notices given to those contributors, in line with applicable Indian data protection law, including the Digital Personal Data Protection Act, 2023. You can ask to access, correct or delete your personal data, or raise a concern, by emailing <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 
       <h2 id="regulated">7. Regulated activities</h2>

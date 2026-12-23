@@ -103,7 +103,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=202612231240">
+<link rel="stylesheet" href="assets/css/site.css?v=202612231247">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -152,7 +152,7 @@
         <li>Any format, sensor or standard you must meet</li>
       </ul>
     </div>
-    <form class="form" id="enquiry" action="https://formsubmit.co/info@unifour.in" method="POST" data-endpoint="https://formsubmit.co/ajax/info@unifour.in" novalidate>
+    <form class="form" id="enquiry" action="https://formsubmit.co/info@unifour.in" method="POST" data-endpoint="https://formsubmit.co/ajax/info@unifour.in" data-notice="2026-12-23" novalidate>
       <div class="field-row">
         <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
         <div class="field"><label for="f-org">Organisation <span class="opt">(optional)</span></label><input id="f-org" name="org" autocomplete="organization"></div>
@@ -167,7 +167,7 @@
       <p class="form-error" role="alert"></p>
       <div class="form-actions">
         <button class="btn btn-primary" type="submit">Send message</button>
-        <p class="form-hint">We reply from info@unifour.in, usually within two working days.</p>
+        <p class="form-hint">Before anything is sent, we will show you how we handle your personal data and ask for your consent. We reply from info@unifour.in, usually within two working days.</p>
       </div>
       <div class="form-sent" role="status" tabindex="-1" hidden>
         <h3>Message sent</h3>
@@ -177,6 +177,26 @@
     </form>
   </div>
 </section>
+<dialog class="consent" id="dpdp" aria-labelledby="dpdp-title" aria-describedby="dpdp-intro">
+  <form method="dialog" class="consent-inner">
+    <header class="consent-head">
+      <h2 id="dpdp-title" tabindex="-1">Before we send your message</h2>
+      <p id="dpdp-intro">Your message contains personal data. Under the Digital Personal Data Protection Act, 2023, we need your consent to process it. Please read this notice and confirm below.</p>
+    </header>
+    <div class="consent-body" tabindex="0" aria-label="Privacy notice">
+      <h3>Who is responsible for your data</h3><p>Zenith Unifour Services LLP, which trades as Unifour, is the Data Fiduciary for the details you send through this form, under the Digital Personal Data Protection Act, 2023 and the Digital Personal Data Protection Rules, 2025. We are based in Bhopal, Madhya Pradesh, India. Contact: <a href="mailto:info@unifour.in">info@unifour.in</a>, <a href="tel:+919425077779">+91 94250 77779</a>.</p><h3>What we collect</h3><p>Your name, email address, phone number (if you give it), organisation (if you give it), the topic you choose, your message, the page you sent it from, and the date and time you gave consent.</p><h3>Why we collect it</h3><p>Only to reply to your enquiry and to discuss, quote for and arrange the service you ask about. We do not use these details for marketing, we do not sell or rent them, and we do not use them to train AI models.</p><h3>Who else handles it</h3><p>FormSubmit (formsubmit.co) delivers the form to our inbox, and our email provider stores the message. They act as our data processors and may process it outside India, as the Act permits. We share your details with no one else unless the law requires it.</p><h3>How long we keep it</h3><p>Until your enquiry is closed. We delete it within 12 months of our last contact with you, unless we enter into an agreement with you or the law requires us to keep it longer.</p><h3>Your rights</h3><p>You can withdraw consent at any time, as easily as you gave it, by emailing <a href="mailto:info@unifour.in?subject=Withdraw%20consent">info@unifour.in</a> with the subject "Withdraw consent". We then stop using and delete your details, though we may no longer be able to help with your enquiry. Withdrawal does not affect what we did before it. You can also ask for a summary of the data we hold about you and who it was shared with, ask us to correct, complete, update or erase it, and nominate someone to act for you if you die or become unable to act.</p><h3>Complaints</h3><p>Send any grievance to <a href="mailto:info@unifour.in?subject=Data%20protection%20grievance">info@unifour.in</a> with the subject "Data protection grievance". We will reply within 30 days. If you are not satisfied with our reply, you can complain to the Data Protection Board of India.</p><h3>Children</h3><p>If you are under 18, a parent or lawful guardian must send this form for you.</p><h3>Language</h3><p>You can ask for this notice in Hindi or in another language listed in the Eighth Schedule to the Constitution by writing to <a href="mailto:info@unifour.in">info@unifour.in</a>.</p>
+      <p class="consent-more">The full notice is also on our <a href="legal.html#privacy-notice" target="_blank" rel="noopener">legal page</a>. Notice version 2026-12-23.</p>
+    </div>
+    <footer class="consent-foot">
+      <label class="check"><input type="checkbox" name="adult" required> <span>I am 18 or older, or I am the parent or lawful guardian of the person this message is about.</span></label>
+      <label class="check"><input type="checkbox" name="agree" required> <span>I have read this notice and I consent to Zenith Unifour Services LLP processing the personal data listed above to reply to my enquiry.</span></label>
+      <div class="consent-actions">
+        <button class="btn btn-primary" type="button" data-consent disabled>Agree and send</button>
+        <button class="btn btn-ghost" type="button" data-cancel>Go back</button>
+      </div>
+    </footer>
+  </form>
+</dialog>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -217,7 +237,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=202612231240" defer></script>
-<script src="assets/js/scenes.js?v=202612231240" defer></script>
+<script src="assets/js/site.js?v=202612231247" defer></script>
+<script src="assets/js/scenes.js?v=202612231247" defer></script>
 </body>
 </html>

@@ -58,6 +58,34 @@
       if (problem) { err.textContent = problem[1]; problem[0].focus(); return; }
       if (f._honey.value) return; // filled in by a bot
       err.textContent = "";
+      askConsent();
+    });
+
+    /* DPDP consent: nothing is sent until both boxes are ticked and "Agree and send" is pressed */
+    var dlg = document.getElementById("dpdp");
+    var boxes = dlg.querySelectorAll('input[type="checkbox"]');
+    var agreeBtn = dlg.querySelector("[data-consent]");
+    var syncAgree = function () { agreeBtn.disabled = !(boxes[0].checked && boxes[1].checked); };
+    for (var b = 0; b < boxes.length; b++) { boxes[b].checked = false; boxes[b].addEventListener("change", syncAgree); }
+    var askConsent = function () {
+      for (var i = 0; i < boxes.length; i++) boxes[i].checked = false;
+      syncAgree();
+      dlg.showModal();
+      dlg.querySelector(".consent-body").scrollTop = 0;
+      dlg.querySelector(".consent-head h2").focus();
+    };
+    dlg.querySelector("[data-cancel]").addEventListener("click", function () { dlg.close(); btn.focus(); });
+    dlg.addEventListener("cancel", function () { btn.focus(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) { dlg.close(); btn.focus(); } });
+    agreeBtn.addEventListener("click", function () {
+      if (agreeBtn.disabled) return;
+      dlg.close();
+      send(new Date().toISOString());
+    });
+
+    var send = function (consentAt) {
+      var f = form.elements;
+      var name = f.name.value.trim(), email = f.email.value.trim(), msg = f.message.value.trim();
       btn.disabled = true; btn.textContent = "Sending…";
       var org = f.org.value.trim(), area = f.area.value;
       fetch(form.dataset.endpoint, {
@@ -67,7 +95,9 @@
           _subject: "Website enquiry: " + area + " from " + name + (org ? " (" + org + ")" : ""),
           _replyto: email, _template: "table", _captcha: "false",
           Name: name, Email: email, Phone: f.phone.value.trim() || "Not given",
-          Organisation: org || "Not given", "About": area, Message: msg, Page: location.href
+          Organisation: org || "Not given", "About": area, Message: msg, Page: location.href,
+          "DPDP consent": "Given at " + consentAt + " (UTC) to privacy notice version " + form.dataset.notice +
+            ". Confirmed 18 or older, or parent/guardian."
         })
       }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (res) {
@@ -78,7 +108,7 @@
           err.innerHTML = "The message did not send. Check your connection and try again, or email us at <a href=\"mailto:" + to + "\">" + to + "</a>.";
         })
         .then(function () { btn.disabled = false; btn.textContent = "Send message"; });
-    });
+    };
     form.querySelector("[data-reset]").addEventListener("click", function () {
       showFields(true); form.elements.name.focus();
     });
