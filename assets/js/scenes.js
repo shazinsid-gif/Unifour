@@ -328,7 +328,7 @@
 
   /* ---------- about: four partners, one company ---------- */
   SCENES.partners = function (svg) {
-    var h = hud(svg, { title: "REC  unifour", label: "partners", value: "4", right: "India" });
+    var h = hud(svg, { title: "REC  Unifour", label: "partners", value: "4", right: "India" });
     var C = { x: 240, y: 190 };
     var N = [
       { x: 240, y: 92, n: "strategy", dy: -12 }, { x: 378, y: 190, n: "technology", dy: 22 },
@@ -338,7 +338,7 @@
     N.forEach(function (n) { el("line", { x1: n.x, y1: n.y, x2: C.x, y2: C.y, stroke: DIM }, svg); });
     var ring = el("circle", { cx: C.x, cy: C.y, r: 30, fill: "none", stroke: TEAL, "stroke-width": 1.5 }, svg);
     el("circle", { cx: C.x, cy: C.y, r: 30, fill: "#0C2438", stroke: TEAL, "stroke-width": 2 }, svg);
-    var word = txt(svg, C.x, C.y + 5, "unifour", "vf-hud-strong", "middle");
+    var word = txt(svg, C.x, C.y + 5, "Unifour", "vf-hud-strong", "middle");
     word.style.fontSize = "13px";
     var nodes = N.map(function (n) {
       var c = el("circle", { cx: n.x, cy: n.y, r: 8, fill: "#0C2438", stroke: TEAL, "stroke-width": 2 }, svg);

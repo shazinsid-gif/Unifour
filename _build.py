@@ -45,7 +45,7 @@ def header(current):
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="Unifour home">
       <img src="assets/unifour-logo.png" alt="" width="589" height="727">
-      <span>unifour</span>
+      <span class="brand-text"><span class="brand-name">Unifour</span><span class="brand-legal">Zenith Unifour Services LLP</span></span>
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span>Menu</span></button>
     <nav id="site-nav" class="nav" aria-label="Main">
@@ -146,7 +146,7 @@ SCENES = {
     "software.html": ("devbuild", "A website and a mobile app being assembled block by block while an automation passes a form submission through to a CRM and an email, each step ticking off.", "Websites, apps and automations, designed, built and tested before they go live."),
     "interiors.html": ("plan", "A floor plan being drawn: walls appear, then dimensions, then kitchen, sofa, table, bed and wardrobe are placed.", "From walls and dimensions to a furnished layout, before any work starts on site."),
     "trading.html": ("routes", "An illustrative map with shipments moving along routes between India and the Gulf, Europe, East Asia, Africa and the Americas.", "Illustrative routes: goods sourced into India and supplied out of it."),
-    "about.html": ("partners", "Four nodes, strategy, technology, operations and finance, connected to a centre labelled unifour, with pulses moving between them.", "Four founders and four disciplines, working as one company."),
+    "about.html": ("partners", "Four nodes, strategy, technology, operations and finance, connected to a centre labelled Unifour, with pulses moving between them.", "Four founders and four disciplines, working as one company."),
 }
 
 

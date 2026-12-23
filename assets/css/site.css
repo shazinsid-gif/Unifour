@@ -66,8 +66,10 @@ p { margin: 0 0 1em; }
 }
 .site-header .wrap { position: relative; display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 1rem; }
 .brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; color: var(--navy); }
-.brand img { height: 38px; width: auto; }
-.brand span { font-size: 1.45rem; font-weight: 700; font-variation-settings: "wdth" 115; letter-spacing: -0.02em; }
+.brand img { height: 44px; width: auto; }
+.brand-text { display: flex; flex-direction: column; line-height: 1; }
+.brand-name { font-size: 1.45rem; font-weight: 700; font-variation-settings: "wdth" 115; letter-spacing: -0.02em; }
+.brand-legal { font-size: .7rem; font-weight: 500; font-variation-settings: "wdth" 100; letter-spacing: .01em; color: var(--slate); margin-top: .3rem; white-space: nowrap; }
 
 .nav { display: flex; align-items: center; gap: .25rem; }
 .nav > a, .nav-menu > button {
